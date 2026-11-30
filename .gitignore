@@ -47,3 +47,5 @@ Thumbs.db
 /tsconfig.spec.agent-*.json
 /coverage
 /.angular
+
+.environments/environment.ts

@@ -25,18 +25,18 @@
 // `ng build --env=prod` then `environment.prod.ts` will be used instead.
 // The list of which env maps to which file can be found in `.angular-cli.json`.
 
-const commonIP = 'https://amritwprdev.piramalswasthya.org/';
-const tmIP = 'https://amritwprdev.piramalswasthya.org/';
-const mmuIP = 'https://amritwprdev.piramalswasthya.org/';
-const schedulerIP = 'https://amritwprdev.piramalswasthya.org/';
-const tmUI_IP = 'https://amritwprdev.piramalswasthya.org/';
-const schedulerUI_IP = 'https://amritwprdev.piramalswasthya.org/';
-const inventoryUI_IP = 'https://amritwprdev.piramalswasthya.org/';
+const commonIP = 'https://uatamrit.piramalswasthya.org/';
+const tmIP = 'https://uatamrit.piramalswasthya.org/';
+const mmuIP = 'https://uatamrit.piramalswasthya.org/';
+const schedulerIP = 'https://uatamrit.piramalswasthya.org/';
+const tmUI_IP = 'https://uatamrit.piramalswasthya.org/';
+const schedulerUI_IP = 'https://uatamrit.piramalswasthya.org/';
+const inventoryUI_IP = 'https://uatamrit.piramalswasthya.org/';
 const SERVER_IP = 'dataSYNCIP';
 const SWYMED_IP = 'swymed://14.143.13.109';
-const adminIP = 'https://amritwprdev.piramalswasthya.org';
-const FHIRIP = 'https://amritwprdev.piramalswasthya.org';
-const identityIP = 'https://amritwprdev.piramalswasthya.org/';
+const adminIP = 'https://uatamrit.piramalswasthya.org';
+const FHIRIP = 'https://uatamrit.piramalswasthya.org';
+const identityIP = 'https://uatamrit.piramalswasthya.org/';
 
 // With API MAN Configuration
 // const COMMON_API_OPEN = `http://${IP}:8080/apiman-gateway/IEMR/Common/open/`;
@@ -46,16 +46,16 @@ const identityIP = 'https://amritwprdev.piramalswasthya.org/';
 //  const SCHEDULER_API = `http://${IP}:8080/apiman-gateway/IEMR/Scheduling/1.0/`;
 
 // Without API MAN Configuration
-const IDENTITY_API = `${identityIP}/identity-0.0.1/`;
-const COMMON_API_OPEN = `${commonIP}commonapi-v1.0/`;
-const COMMON_API = `${commonIP}commonapi-v1.0/`;
-const TM_API = `${tmIP}tmapi-v1.0/`;
-const MMU_API = `${mmuIP}mmuapi-v1.0/`;
-const COMMON_API_OPEN_SYNC = `${SERVER_IP}commonapi-v1.0/`;
-const SCHEDULER_API = `${schedulerIP}schedulerapi-v1.0/`;
-const ADMIN_API = `${adminIP}/adminapi-v1.0`;
+const IDENTITY_API = `${identityIP}/identity-api/`;
+const COMMON_API_OPEN = `${commonIP}common-api/`;
+const COMMON_API = `${commonIP}common-api/`;
+const TM_API = `${tmIP}tm-api/`;
+const MMU_API = `${mmuIP}mmu-api/`;
+const COMMON_API_OPEN_SYNC = `${SERVER_IP}common-api/`;
+const SCHEDULER_API = `${schedulerIP}scheduler-api/`;
+const ADMIN_API = `${adminIP}/admin-api/`;
 const IOT_API = 'http://localhost:8085/ezdx-hub-connect-srv';
-const FHIR_API = `${FHIRIP}/fhirapi-v1.0/`;
+const FHIR_API = `${FHIRIP}/fhir-api/`;
 const mmuUICasesheet = `${tmUI_IP}tmui-v1.0`;
 const sessionStorageEncKey = '';
 const siteKey = '';
@@ -72,6 +72,10 @@ export const environment = {
     platform: 'matomo',
     siteId: 3, // The new Site ID from Matomo
     trackerUrl: 'https://matomo.piramalswasthya.org/',
+  },
+  consentManagement: {
+    enabled: true,
+    apiBase: 'https://uatamrit.piramalswasthya.org/consent-api',
   },
   app: `MMU`,
   RBSTest: `RBS Test`,
@@ -490,6 +494,7 @@ export const environment = {
   getPreviousAnthropometryUrl: `${TM_API}anthropometryVitals/getBenHeightDetailsFrmNurse`,
   /* Customization APIs*/
   getAllRegistrationData: `${COMMON_API}customization/fetchAllData`,
+  getConsentConfigUrl: `${COMMON_API}customization/consent/fetchConsentConfig`,
 
   /*Family Tagging Urls */
   relationShipUrl: `${TM_API}registrar/registrarMasterData`,
@@ -520,4 +525,6 @@ export const environment = {
   siteKey: siteKey,
   captchaChallengeURL: captchaChallengeURL,
   enableCaptcha: enableCaptcha,
+  
+  getEcgAbnormalFindingsUrl: `${TM_API}master/ecgAbnormalFindings`,
 };
