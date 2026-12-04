@@ -1797,6 +1797,8 @@
       "playDeclaration": "ঘোষণা শুনাওক (ঐচ্ছিক)",
       "stopDeclaration": "বন্ধ কৰক",
       "recordAgreement": "ৰোগীৰ সন্মতি ৰেকৰ্ড কৰক বা ৰেকৰ্ডিং আপলোড কৰক",
+      "recordingRequired": "বাধ্যতামূলক",
+      "maxFileSize": "সৰ্বাধিক ফাইলৰ আকাৰ: {max} MB",
       "pendingDeclaration": "ঘোষণাত সন্মতি লাগিব",
       "pendingRecording": "ৰোগীৰ সন্মতি ৰেকৰ্ড কৰক",
       "voiceTooShortMin": "ৰেকৰ্ডিং অন্ততঃ {min} ছেকেণ্ডৰ হ'ব লাগিব",

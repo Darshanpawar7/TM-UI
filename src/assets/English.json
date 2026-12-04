@@ -1805,6 +1805,8 @@
             "playDeclaration": "Play declaration (optional)",
             "stopDeclaration": "Stop",
             "recordAgreement": "Record the patient saying they agree, or upload a recording",
+            "recordingRequired": "Required",
+            "maxFileSize": "Maximum file size: {max} MB",
             "pendingDeclaration": "The declaration must be agreed",
             "pendingRecording": "Record the patient's agreement",
             "voiceTooShortMin": "Recording must be at least {min} seconds",

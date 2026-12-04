@@ -1801,6 +1801,8 @@
       "playDeclaration": "घोषणा सुनाएँ (वैकल्पिक)",
       "stopDeclaration": "रोकें",
       "recordAgreement": "मरीज़ की सहमति रिकॉर्ड करें या रिकॉर्डिंग अपलोड करें",
+      "recordingRequired": "आवश्यक",
+      "maxFileSize": "अधिकतम फ़ाइल आकार: {max} MB",
       "pendingDeclaration": "घोषणा पर सहमति ज़रूरी है",
       "pendingRecording": "मरीज़ की सहमति रिकॉर्ड करें",
       "voiceTooShortMin": "रिकॉर्डिंग कम से कम {min} सेकंड की होनी चाहिए",
