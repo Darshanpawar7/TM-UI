@@ -25,18 +25,20 @@
 // `ng build --env=prod` then `environment.prod.ts` will be used instead.
 // The list of which env maps to which file can be found in `.angular-cli.json`.
 
-const commonIP = 'https://amritwprdev.piramalswasthya.org/';
-const tmIP = 'https://amritwprdev.piramalswasthya.org/';
-const mmuIP = 'https://amritwprdev.piramalswasthya.org/';
-const schedulerIP = 'https://amritwprdev.piramalswasthya.org/';
-const tmUI_IP = 'https://amritwprdev.piramalswasthya.org/';
-const schedulerUI_IP = 'https://amritwprdev.piramalswasthya.org/';
-const inventoryUI_IP = 'https://amritwprdev.piramalswasthya.org/';
-const SERVER_IP = 'dataSYNCIP';
-const SWYMED_IP = 'swymed://14.143.13.109';
-const adminIP = 'https://amritwprdev.piramalswasthya.org';
-const FHIRIP = 'https://amritwprdev.piramalswasthya.org';
-const identityIP = 'https://amritwprdev.piramalswasthya.org/';
+// Production URLs are injected at build time by scripts/ci-prebuild.js (npm run build-ci).
+// Do not hardcode hosts here.
+const commonIP = '';
+const tmIP = '';
+const mmuIP = '';
+const schedulerIP = '';
+const tmUI_IP = '';
+const schedulerUI_IP = '';
+const inventoryUI_IP = '';
+const SERVER_IP = '';
+const SWYMED_IP = '';
+const adminIP = '';
+const FHIRIP = '';
+const identityIP = '';
 
 // With API MAN Configuration
 // const COMMON_API_OPEN = `http://${IP}:8080/apiman-gateway/IEMR/Common/open/`;
@@ -54,7 +56,7 @@ const MMU_API = `${mmuIP}mmuapi-v1.0/`;
 const COMMON_API_OPEN_SYNC = `${SERVER_IP}commonapi-v1.0/`;
 const SCHEDULER_API = `${schedulerIP}schedulerapi-v1.0/`;
 const ADMIN_API = `${adminIP}/adminapi-v1.0`;
-const IOT_API = 'http://localhost:8085/ezdx-hub-connect-srv';
+const IOT_API = '';
 const FHIR_API = `${FHIRIP}/fhirapi-v1.0/`;
 const mmuUICasesheet = `${tmUI_IP}tmui-v1.0`;
 const sessionStorageEncKey = '';
