@@ -133,6 +133,8 @@ export const environment = {
   registrarMasterDataUrl: `${TM_API}registrar/registrarMasterData`,
   quickSearchUrl: `${TM_API}registrar/quickSearch`,
   identityQuickSearchUrl: `${TM_API}registrar/quickSearchNew`,
+  elasticSearchUrl: '',
+  advanceElasticSearchUrl: '',
   advanceSearchUrl: `${TM_API}registrar/advanceSearch`,
   advanceSearchIdentityUrl: `${TM_API}registrar/advanceSearchNew`,
   externalSearchIdentityUrl: `${FHIR_API}patient/data/profile/search/demographic`,
@@ -517,7 +519,4 @@ export const environment = {
   siteKey: siteKey,
   captchaChallengeURL: captchaChallengeURL,
   enableCaptcha: enableCaptcha,
-
-  getUserId: `${COMMON_API}user/userName/`,
-  checkUsersignExistUrl: `${ADMIN_API}signature1/signexist/`,
 };
