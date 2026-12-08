@@ -3,6 +3,7 @@ import { CoreModule } from './app-modules/core/core.module';
 import {
   HttpClient,
   HttpClientModule,
+  HttpClientXsrfModule,
   HTTP_INTERCEPTORS,
 } from '@angular/common/http';
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
@@ -53,6 +54,10 @@ import { CaptchaComponent } from './app-modules/captcha/captcha.component';
     MatFormFieldModule,
     ReactiveFormsModule,
     HttpClientModule,
+    HttpClientXsrfModule.withOptions({
+      cookieName: 'XSRF-TOKEN',
+      headerName: 'X-XSRF-TOKEN',
+    }),
     MaterialModule,
     AppRoutingModule,
     MatIconModule,
