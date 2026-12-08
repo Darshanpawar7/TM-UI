@@ -45,7 +45,7 @@ const IDENTITY_API = `<%= IDENTITY_API_BASE %>`;
 const sessionStorageEncKey = '<%= SESSION_STORAGE_ENC_KEY %>';
 const siteKey = '<%= SITE_KEY %>';
 const captchaChallengeURL = '<%= CAPTCHA_CHALLENGE_URL %>';
-const enableCaptcha = '<%= ENABLE_CAPTCHA %>' === 'true';
+const enableCaptcha = ('<%= ENABLE_CAPTCHA %>' as string) === 'true';
 
 export const environment = {
   production: true,
