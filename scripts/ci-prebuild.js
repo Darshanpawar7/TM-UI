@@ -50,6 +50,8 @@ const defaultEnvValues = {
   FHIR_API_BASE: '',
   SCHEDULER_UI_BASE: '',
   INVENTORY_UI_BASE: '',
+  INVENTORY_UI: '',
+  TM_UI: '',
   IDENTITY_API_BASE:'',
   SESSION_STORAGE_ENC_KEY:'',
   SITE_KEY:'',
