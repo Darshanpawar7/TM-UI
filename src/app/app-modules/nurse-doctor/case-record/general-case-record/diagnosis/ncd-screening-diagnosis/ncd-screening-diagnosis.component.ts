@@ -79,8 +79,6 @@ export class NcdScreeningDiagnosisComponent
   ngOnInit() {
     this.assignSelectedLanguage();
 
-    console.log('caseRecordMode', this.caseRecordMode);
-    console.log('doctorDiagnosis', this.doctorDiagnosis);
     this.designation = this.sessionstorage.getItem('designation');
     if (this.designation === 'TC Specialist') {
       this.generalDiagnosisForm.controls['instruction'].enable();
@@ -204,13 +202,10 @@ export class NcdScreeningDiagnosisComponent
     const diagnosisArrayList = this.generalDiagnosisForm.controls[
       'provisionalDiagnosisList'
     ] as FormArray;
-    console.log('from diagnosis' + provisionalDiagnosis[0].term);
     if (
       provisionalDiagnosis[0].term !== '' &&
       provisionalDiagnosis[0].conceptID !== ''
     ) {
-      console.log('from diagnosis second' + provisionalDiagnosis[0].term);
-
       for (let i = 0; i < savedDiagnosisData.length; i++) {
         diagnosisArrayList.at(i).patchValue({
           viewProvisionalDiagnosisProvided: savedDiagnosisData[i].term,
@@ -289,7 +284,6 @@ export class NcdScreeningDiagnosisComponent
   updateIfDiseaseConfirmed() {
     this.idrsScoreService.visitDiseases$.subscribe((response) => {
       this.confirmed = response;
-      console.log(' this.confirmed', this.confirmed);
     });
     if (this.confirmed !== null && this.confirmed.length > 0) {
       this.confirmed.forEach((checkForDiabetesAndHyper: any) => {
@@ -312,12 +306,8 @@ export class NcdScreeningDiagnosisComponent
           this.generalDiagnosisForm.patchValue({ hypertensionConfirmed: true });
           this.hyperTensionChecked = true;
           this.generalDiagnosisForm.controls['hypertensionConfirmed'].disable();
-        } else {
-          console.log('confirm diseases');
         }
       });
-    } else {
-      console.log('No confirmed diseases');
     }
   }
   addToConfirmDisease(diabetesConfirmation: any) {

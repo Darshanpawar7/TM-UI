@@ -134,7 +134,6 @@ export class IdrsComponent implements OnInit, DoCheck, OnDestroy, OnChanges {
     this.idrsScoreService.finalDiagnosisDiabetesConfirm(null);
     this.idrsScoreService.finalDiagnosisHypertensionConfirm(null);
     this.assignSelectedLanguage();
-    console.log('currentMode', this.mode);
     /* Load disease questions and disease names master data  */
     this.getNurseMasterData();
     this.getBeneficiaryDetails();
@@ -249,7 +248,6 @@ export class IdrsComponent implements OnInit, DoCheck, OnDestroy, OnChanges {
       this.idrsScoreService.visitDiseases$.subscribe((response) => {
         this.confirmed = response;
 
-        console.log('idrs confirmed', this.confirmed, this.confirmDiseaseArray);
         if (
           this.confirmed !== undefined &&
           this.confirmed !== null &&
@@ -276,14 +274,12 @@ export class IdrsComponent implements OnInit, DoCheck, OnDestroy, OnChanges {
             )
               this.required.push(value.disease);
           }
-          console.log('confirmed', this.diseases);
           const flag = false;
           this.updateDiabetesQuestionValue();
 
           for (const confirmDisease of this.confirmed) {
             this.addToconfirmDiseaseArray(confirmDisease);
           }
-          console.log('diseaseListSuspect', this.diseases);
           this.suspect.forEach((element: any) => {
             this.confirmDiseaseArray.forEach((element1: any) => {
               if (element1 === element) {
@@ -363,10 +359,6 @@ export class IdrsComponent implements OnInit, DoCheck, OnDestroy, OnChanges {
                 this.required.push(disease.disease);
             }
             this.updateDiabetesQuestionValue();
-            console.log(
-              'requi',
-              this.idrsScreeningForm.controls['requiredList'].value,
-            );
           } else {
             this.required = [];
             for (const disease of this.diseases) {
@@ -519,7 +511,6 @@ export class IdrsComponent implements OnInit, DoCheck, OnDestroy, OnChanges {
     this.nurseService.getPreviousVisitData(obj).subscribe(
       (res: any) => {
         if (res.statusCode === 200 && res.data !== null) {
-          console.log('visit', res);
           this.isDiabetic = res.data.isDiabetic;
           this.isVision = res.data.isDefectiveVision;
           this.isEpilepsy = res.data.isEpilepsy;
@@ -568,11 +559,9 @@ export class IdrsComponent implements OnInit, DoCheck, OnDestroy, OnChanges {
                   this.required.push(disease.disease);
               }
 
-              console.log('diseaseList', this.diseases);
               this.chronicDisabled = true;
               this.chronicDiseaseQuestions(res);
             }
-            console.log('chronic', this.chronicDisabled);
             if (
               this.chronicData !== undefined &&
               this.chronicData.length > 0 &&
@@ -585,7 +574,6 @@ export class IdrsComponent implements OnInit, DoCheck, OnDestroy, OnChanges {
                 res.data.confirmedDisease !== null
               ) {
                 this.confirmDiseaseArray = res.data.confirmedDisease.split(',');
-                console.log('diseaseList', this.diseases);
               }
               if (this.isDiabetic) {
                 this.addToconfirmDiseaseArray('Diabetes');
@@ -595,8 +583,6 @@ export class IdrsComponent implements OnInit, DoCheck, OnDestroy, OnChanges {
               if (this.isVision)
                 this.addToconfirmDiseaseArray('Vision Screening');
 
-              console.log('diseaseList', this.diseases);
-              console.log('chronic1', this.questions1);
               this.required = [];
               for (const diseaseObj of this.diseases) {
                 if (diseaseObj.flag === null && !this.chronicDisabled)
@@ -627,7 +613,6 @@ export class IdrsComponent implements OnInit, DoCheck, OnDestroy, OnChanges {
     let confirmedDisease: any;
     if (res.data.confirmedDisease)
       confirmedDisease = res.data.confirmedDisease.split(',');
-    console.log('confirmedDisease', confirmedDisease);
     this.diseases.forEach((value: any) => {
       if (value.disease.indexOf('Tuberculosis Screening') > -1) {
         if (confirmedDisease !== undefined && confirmedDisease !== null) {
@@ -676,7 +661,6 @@ export class IdrsComponent implements OnInit, DoCheck, OnDestroy, OnChanges {
         confirmArray: this.confirmDiseaseArray,
       });
       this.updateDiabetesQuestionValue();
-      console.log('diseaseList', this.diseases);
     }
   }
   ngOnChanges() {
@@ -781,7 +765,6 @@ export class IdrsComponent implements OnInit, DoCheck, OnDestroy, OnChanges {
               (this.questions1 !== undefined && this.questions1.length === 0)
             )
               this.revisit = false;
-            console.log('revisit', this.revisit);
             for (const question of this.questions1) {
               for (const selectedQuestion of this.questionArray) {
                 if (
@@ -798,7 +781,6 @@ export class IdrsComponent implements OnInit, DoCheck, OnDestroy, OnChanges {
                 }
               }
             }
-            console.log('q1', this.questions1);
             this.required = [];
             for (const disease of this.diseases) {
               if (
@@ -833,7 +815,6 @@ export class IdrsComponent implements OnInit, DoCheck, OnDestroy, OnChanges {
             if (suspectDisease.indexOf('Diabetes') > -1) flag = true;
           }
           this.idrsScreeningForm.patchValue({ isDiabetic: flag });
-          console.log('questions1Array', this.idrsScreeningForm);
 
           this.rev = [];
           for (const question of this.questions1) {
@@ -886,10 +867,6 @@ export class IdrsComponent implements OnInit, DoCheck, OnDestroy, OnChanges {
 
             for (let i = 0; i < this.questions.length; i++) {
               if (i !== 0) {
-                console.log(
-                  this.questions.DiseaseQuestionType !==
-                    this.questions[i - 1].DiseaseQuestionType,
-                );
                 if (
                   this.questions[i].DiseaseQuestionType !==
                   this.questions[i - 1].DiseaseQuestionType
@@ -945,9 +922,7 @@ export class IdrsComponent implements OnInit, DoCheck, OnDestroy, OnChanges {
                   this.required.splice(index, 1);
               }
             });
-            console.log('req', this.required);
             this.updateDiabetesQuestionValue();
-            console.log('attendant', this.route.snapshot.params['attendant']);
             if (
               this.route.snapshot.params['attendant'] !== 'doctor' &&
               this.route.snapshot.params['attendant'] !== 'tcspecialist'
@@ -975,7 +950,6 @@ export class IdrsComponent implements OnInit, DoCheck, OnDestroy, OnChanges {
           }
         }
       });
-    console.log('checking', this.questions1);
   }
   radioChange(q: any, value: any, d: any) {
     this.IDRSChanged.emit(false);
@@ -991,7 +965,6 @@ export class IdrsComponent implements OnInit, DoCheck, OnDestroy, OnChanges {
     const NCDScreeningForm = <FormGroup>(
       this.patientMedicalForm.controls['idrsScreeningForm']
     );
-    console.log('idrsForm', NCDScreeningForm);
     NCDScreeningForm.patchValue({
       idrsScore:
         this.idrsScore +
@@ -1023,7 +996,6 @@ export class IdrsComponent implements OnInit, DoCheck, OnDestroy, OnChanges {
       }
     }
     this.required = [];
-    console.log('disease', d);
     for (const disease of this.diseases) {
       if (disease.disease === d) {
         let Rflag = false;
@@ -1035,7 +1007,6 @@ export class IdrsComponent implements OnInit, DoCheck, OnDestroy, OnChanges {
         }
         if (!Rflag) disease.flag = false;
       }
-      console.log('dis', disease);
       if (
         disease !== undefined &&
         disease.flag !== undefined &&
@@ -1093,7 +1064,6 @@ export class IdrsComponent implements OnInit, DoCheck, OnDestroy, OnChanges {
     }
   }
   addToconfirmDiseaseArray(val: any) {
-    console.log('addtoconfirmDiseaseArray', this.confirmDiseaseArray);
     let flag = false;
     for (const confirmDisease of this.confirmDiseaseArray) {
       if (confirmDisease === val) flag = true;
@@ -1206,7 +1176,6 @@ export class IdrsComponent implements OnInit, DoCheck, OnDestroy, OnChanges {
       this.beneficiaryDetailsService.beneficiaryDetails$
         .pipe(
           mergeMap((beneficiary: any) => {
-            console.log('idrs', beneficiary);
             if (beneficiary) {
               if (beneficiary.ageVal) {
                 this.age = beneficiary.ageVal;
@@ -1217,7 +1186,6 @@ export class IdrsComponent implements OnInit, DoCheck, OnDestroy, OnChanges {
               } else {
                 this.age = 0;
               }
-              console.log('required', this.required);
               return this.nurseService.getNcdScreeningVisitCount(
                 beneficiary.beneficiaryRegID,
               );

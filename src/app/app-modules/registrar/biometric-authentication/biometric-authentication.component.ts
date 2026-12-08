@@ -27,7 +27,6 @@ export class BiometricAuthenticationComponent {
         this.messageInfo =
           'Please place your finger on the device to authenticate';
         if (res !== undefined && res !== null && res.statusCode === 200) {
-          console.log('DATA STATUS', res);
           this.enableImage = true;
           this.messageInfo = 'Fingerprint captured successfully';
         } else if (res.statusCode !== 200) {

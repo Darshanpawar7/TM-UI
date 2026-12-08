@@ -105,7 +105,6 @@ export class TcSpecialistWorklistComponent
   }
 
   ngOnChanges() {
-    console.log('this.getChangedTab', this.getChangedTab);
     if (this.getChangedTab === 'current') this.setTimer();
 
     if (this.getChangedTab === 'future') clearInterval(this.intervalref);
@@ -141,11 +140,9 @@ export class TcSpecialistWorklistComponent
   }
 
   pageChanged(event: any): void {
-    console.log('called', event);
     const startItem = (event.page - 1) * event.itemsPerPage;
     const endItem = event.page * event.itemsPerPage;
     this.pagedList = this.filteredBeneficiaryList.slice(startItem, endItem);
-    console.log('list', this.pagedList);
   }
   reLoadWorklist() {
     this.filterTerm = null;
@@ -156,7 +153,6 @@ export class TcSpecialistWorklistComponent
     this.doctorService.getSpecialistWorklist().subscribe(
       (data: any) => {
         if (data && data.statusCode === 200 && data.data) {
-          console.log('doctor worklist', JSON.stringify(data.data, null, 4));
           this.beneficiaryMetaData = data.data;
           data.data.map((item: any) => {
             const temp = this.getVisitStatus(item);
@@ -212,7 +208,6 @@ export class TcSpecialistWorklistComponent
       this.dataSource.data = [];
       this.dataSource.paginator = this.paginator;
       this.beneficiaryList.forEach((item: any) => {
-        console.log('item', JSON.stringify(item, null, 4));
         for (const key in item) {
           if (
             key === 'beneficiaryID' ||
@@ -260,7 +255,6 @@ export class TcSpecialistWorklistComponent
 
   loadTcConsultation(beneficiary: any) {
     this.sessionstorage.setItem('visitCode', beneficiary.visitCode);
-    console.log('benficiary', beneficiary);
     if (beneficiary.statusCode === 1) {
       this.redirectToWorkArea(beneficiary);
     } else if (beneficiary.statusCode === 2) {
@@ -370,7 +364,6 @@ export class TcSpecialistWorklistComponent
                 const diseases = res.data.suspectedNCDDiseases.split(',');
                 if (diseases.length > 0) {
                   diseases.forEach((element: any) => {
-                    console.log(element.toLowerCase);
                     if (element.toLowerCase() === 'diabetes')
                       this.cbacData.push('Diabetes');
                     if (element.toLowerCase() === 'hypertension')

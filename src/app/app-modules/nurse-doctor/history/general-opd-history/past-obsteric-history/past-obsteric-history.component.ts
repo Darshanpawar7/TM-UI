@@ -494,8 +494,6 @@ export class PastObstericHistoryComponent
     this.totalNoofPregChangeSubs = this.pastObstericHistoryForm.controls[
       'totalNoOfPreg'
     ].valueChanges.subscribe((value) => {
-      console.log('%c status', 'color:green', value);
-
       if (value) {
         if (this.visitType === 'ANC') {
           this.createPregnancyWithComplList(value - 1);

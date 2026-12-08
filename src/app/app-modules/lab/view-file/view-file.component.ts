@@ -45,7 +45,6 @@ export class ViewFileComponent implements OnInit, DoCheck {
 
   ngOnInit() {
     this.assignSelectedLanguage();
-    console.log('this.input', this.input.viewFileObj);
     const inputFileObj = this.input.viewFileObj;
     const procedureID = this.input.procedureID;
     this.assignObject(inputFileObj, procedureID);

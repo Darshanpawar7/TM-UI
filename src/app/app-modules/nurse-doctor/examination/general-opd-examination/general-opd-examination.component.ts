@@ -216,10 +216,6 @@ export class GeneralOpdExaminationComponent
       .getGeneralExamintionData(benRegID, visitID)
       .subscribe((examinationData) => {
         if (examinationData.statusCode === 200 && examinationData.data) {
-          console.log(
-            'examinationData.data',
-            JSON.stringify(examinationData.data, null, 4),
-          );
           const temp = examinationData.data;
 
           if (this.visitCategory === 'ANC') {

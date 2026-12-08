@@ -111,8 +111,6 @@ export class RadiologistWorklistComponent
     this.doctorService.getRadiologistWorklist().subscribe(
       (data: any) => {
         if (data.statusCode === 200 && data.data !== null) {
-          console.log('radiologist worklist', data.data);
-
           const benlist = this.loadDataToBenList(data.data);
           this.beneficiaryList = benlist;
           this.filteredBeneficiaryList = benlist;
@@ -194,11 +192,9 @@ export class RadiologistWorklistComponent
     }
   }
   pageChanged(event: any): void {
-    console.log('called', event);
     const startItem = (event.page - 1) * event.itemsPerPage;
     const endItem = event.page * event.itemsPerPage;
     this.pagedList = this.filteredBeneficiaryList.slice(startItem, endItem);
-    console.log('list', this.pagedList);
   }
   patientImageView(benregID: any) {
     this.beneficiaryDetailsService

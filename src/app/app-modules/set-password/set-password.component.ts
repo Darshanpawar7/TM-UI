@@ -162,7 +162,5 @@ export class SetPasswordComponent implements OnInit {
     });
   }
 
-  errorCallback(response: any) {
-    console.log(response);
-  }
+  errorCallback(response: any) {}
 }

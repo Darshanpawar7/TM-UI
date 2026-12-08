@@ -36,7 +36,8 @@
         "@typescript-eslint/no-empty-function": 0,
         "@typescript-eslint/no-unused-vars": 0,
         "@angular-eslint/template/click-events-have-key-events": 0,
-        "eqeqeq": 1
+        "eqeqeq": 1,
+        "no-console": ["error", { "allow": ["error"] }]
       }
     },
     {

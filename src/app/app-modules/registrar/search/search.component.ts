@@ -177,7 +177,6 @@ export class SearchComponent implements OnInit, DoCheck {
             this.dataSource.data = this.beneficiaryList;
             this.dataSource.paginator = this.paginator;
           }
-          console.log('hi', JSON.stringify(beneficiaryList, null, 4));
         },
         (error) => {
           this.confirmationService.alert(error, 'error');
@@ -340,12 +339,10 @@ export class SearchComponent implements OnInit, DoCheck {
         benObject: element,
       });
     });
-    console.log(JSON.stringify(requiredBenData, null, 4), 'yoooo!');
 
     return requiredBenData;
   }
   getHealthIDDetails(data: any) {
-    console.log('data', data);
     if (
       data.benObject !== undefined &&
       data.benObject.abhaDetails !== undefined &&
@@ -362,11 +359,9 @@ export class SearchComponent implements OnInit, DoCheck {
       );
   }
   pageChanged(event: any) {
-    console.log('called', event);
     const startItem = (event.page - 1) * event.itemsPerPage;
     const endItem = event.page * event.itemsPerPage;
     this.pagedList = this.filteredBeneficiaryList.slice(startItem, endItem);
-    console.log('list', this.pagedList);
   }
 
   getCorrectPhoneNo(phoneMaps: any[], benObject: any): string {
@@ -444,7 +439,6 @@ export class SearchComponent implements OnInit, DoCheck {
       benObject.dOB
     ) {
       const action = false;
-      console.log(JSON.stringify(benObject, null, 4), 'benObject');
       const vanID = JSON.parse(
         this.sessionstorage.getItem('serviceLineDetails') ?? '{}',
       )?.vanID;
@@ -546,7 +540,6 @@ export class SearchComponent implements OnInit, DoCheck {
     mdDialogRef.afterClosed().subscribe((result: any) => {
       if (result) {
         this.clearTableContents();
-        console.log('something fishy happening here', result);
         this.advanceSearchTerm = result;
         this.registrarService
           .advanceSearchIdentity(this.advanceSearchTerm)
@@ -573,7 +566,6 @@ export class SearchComponent implements OnInit, DoCheck {
                   },
                 );
               }
-              console.log(JSON.stringify(beneficiaryList, null, 4));
             },
             (error) => {
               this.confirmationService.alert(error, 'error');
@@ -685,7 +677,6 @@ export class SearchComponent implements OnInit, DoCheck {
   }
 
   pageChangedExternal(event: any) {
-    console.log('called', event);
     const startItem = (event.page - 1) * event.itemsPerPage;
     const endItem = event.page * event.itemsPerPage;
     this.externalPagedList = this.filteredExternalBeneficiaryList.slice(
@@ -858,13 +849,10 @@ export class SearchComponent implements OnInit, DoCheck {
     this.registrarService.updateBenDetailsInMongo(updateAmritID).subscribe(
       (updatedAmritID: any) => {
         if (updatedAmritID !== undefined && updatedAmritID !== null) {
-          console.log(updatedAmritID.data.response, 'success');
           this.searchBeneficiaryInMongo(null);
         }
       },
-      (err: any) => {
-        console.log(err);
-      },
+      (err: any) => {},
     );
   }
   nextPage() {
@@ -924,9 +912,7 @@ export class SearchComponent implements OnInit, DoCheck {
   navigateTORegistrar() {
     const link = '/registrar/registration';
     const currentRoute = this.router.routerState.snapshot.url;
-    console.log('currentRoute', currentRoute);
     if (currentRoute !== link) {
-      console.log('log in');
       if (this.beneficiaryList === undefined) {
         this.router.navigate([link]);
       } else if (this.beneficiaryList !== undefined) {

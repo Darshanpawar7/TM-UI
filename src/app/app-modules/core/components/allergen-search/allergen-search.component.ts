@@ -74,7 +74,6 @@ export class AllergenSearchComponent implements OnInit, DoCheck {
     this.selectedComponent = null;
     this.selectedComponentNo = item;
     this.selectedComponent = component;
-    console.log('selectedComponent', this.selectedComponent);
     this.selectedItem = component;
   }
   submitComponentList() {

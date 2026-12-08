@@ -82,8 +82,6 @@ export class CancerDoctorDiagnosisCaseSheetComponent
   }
 
   ngOnChanges() {
-    console.log(this.casesheetData);
-
     if (this.casesheetData) {
       if (this.casesheetData.BeneficiaryData)
         this.beneficiaryDetails = this.casesheetData.BeneficiaryData;
@@ -149,21 +147,9 @@ export class CancerDoctorDiagnosisCaseSheetComponent
           (response: any) => {
             if (response) {
               this.currentLanguageSet = response[this.language];
-            } else {
-              console.log(
-                this.currentLanguageSet.alerts.info.comingUpWithThisLang +
-                  ' ' +
-                  this.language,
-              );
             }
           },
-          (error) => {
-            console.log(
-              this.currentLanguageSet.alerts.info.comingUpWithThisLang +
-                ' ' +
-                this.language,
-            );
-          },
+          (error) => {},
         );
     } else {
       this.httpServiceService.currentLangugae$.subscribe(
@@ -209,7 +195,6 @@ export class CancerDoctorDiagnosisCaseSheetComponent
     this.registrarService.getHealthIdDetails(data).subscribe(
       (healthIDDetails: any) => {
         if (healthIDDetails.statusCode === 200) {
-          console.log('healthID', healthIDDetails);
           if (
             healthIDDetails.data !== undefined &&
             healthIDDetails.data.BenHealthDetails !== undefined &&
@@ -267,9 +252,7 @@ export class CancerDoctorDiagnosisCaseSheetComponent
             }
           }
         },
-        (err) => {
-          console.log('error', err.errorMessage);
-        },
+        (err) => {},
       );
     }
   }
@@ -308,9 +291,7 @@ export class CancerDoctorDiagnosisCaseSheetComponent
             }
           }
         },
-        (err) => {
-          console.log('error', err.errorMessage);
-        },
+        (err) => {},
       );
   }
 }

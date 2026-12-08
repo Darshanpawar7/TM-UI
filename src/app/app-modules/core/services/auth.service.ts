@@ -44,10 +44,6 @@ export class AuthService {
     return this.http.post(environment.loginUrl, requestBody);
   }
   userlogoutPreviousSession(userName: any) {
-    console.log(
-      'environment.userlogoutPreviousSessionUrl',
-      environment.userLogoutPreviousSessionUrl,
-    );
     return this.http.post(environment.userLogoutPreviousSessionUrl, {
       userName: userName,
     });

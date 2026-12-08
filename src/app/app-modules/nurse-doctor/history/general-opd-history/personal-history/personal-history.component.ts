@@ -714,14 +714,11 @@ export class GeneralPersonalHistoryComponent
           const flag = arr.length === 0 ? true : false;
           return flag;
         });
-        console.log('resultForterm', result);
 
         this.allerySelectList.push(result.slice());
       }
 
-      console.log('allergicList', allergicList);
       allergicList.push(this.initAllergyList());
-      console.log('allergicList', allergicList);
     }
   }
 
@@ -955,11 +952,9 @@ export class GeneralPersonalHistoryComponent
   }
 
   perDayChange() {
-    console.log('perChange', this.generalPersonalHistoryForm);
     const validateTobaccoConsumption = this.generalPersonalHistoryForm.controls[
       'tobaccoList'
     ] as FormArray;
-    console.log('validateTobaccoConsumption', validateTobaccoConsumption);
     validateTobaccoConsumption.value.forEach((patchNumber: any, i: any) => {
       if (patchNumber.perDay !== null && patchNumber.perDay === true) {
         (<FormGroup>validateTobaccoConsumption.at(i)).controls[
@@ -977,7 +972,6 @@ export class GeneralPersonalHistoryComponent
         ].setValue(patchNumber.number);
       }
     });
-    console.log('perChange', this.generalPersonalHistoryForm);
   }
 
   validateDuration(formGroup: AbstractControl<any, any>, event?: Event) {
@@ -989,13 +983,6 @@ export class GeneralPersonalHistoryComponent
 
     if (formGroup.value.durationUnit)
       durationUnit = formGroup.value.durationUnit;
-
-    console.log(
-      duration,
-      durationUnit,
-      this.beneficiary,
-      this.beneficiary.ageVal,
-    );
 
     if (duration !== null && durationUnit !== null)
       flag = new ValidationUtils().validateDuration(
@@ -1116,7 +1103,6 @@ export class GeneralPersonalHistoryComponent
     allergyForm: AbstractControl<any, any>,
   ): void {
     const searchTerm = term;
-    console.log('searchTerm', this.generalPersonalHistoryForm);
     // to enable the fields
     if (allergyForm?.value?.snomedTerm) {
       allergyForm?.get('typeOfAllergicReactions')?.enable();
@@ -1130,7 +1116,6 @@ export class GeneralPersonalHistoryComponent
       });
 
       dialogRef.afterClosed().subscribe((result) => {
-        console.log('result', result);
         if (result) {
           if (
             this.generalPersonalHistoryForm.value.allergicList !== undefined &&
@@ -1155,12 +1140,6 @@ export class GeneralPersonalHistoryComponent
   }
 
   removeSnomedCode(allergyForm: any, index: any) {
-    console.log(
-      'value',
-      allergyForm.value + 'indexx',
-      index + 'searchTime',
-      this.countForSearch,
-    );
     if (this.selectedSnomedTerm === undefined) {
       this.countForSearch = index;
       this.selectedSnomedTerm = allergyForm.value.allergyName;

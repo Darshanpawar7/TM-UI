@@ -97,7 +97,6 @@ describe('CancerCaseRecordComponent', () => {
     beforeEach(() => fixture.detectChanges());
 
     it('sets the language and waits for beneficiary details', () => {
-      component.ngAfterViewInit();
       expect(component.current_language_set).toEqual(LANGUAGE_EN);
       expect(doctorService.getCancerVitalsDetails).not.toHaveBeenCalled();
       component.current_language_set = undefined;

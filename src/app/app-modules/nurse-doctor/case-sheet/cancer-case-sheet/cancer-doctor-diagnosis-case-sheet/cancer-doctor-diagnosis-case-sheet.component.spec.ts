@@ -246,13 +246,12 @@ describe('CancerDoctorDiagnosisCaseSheetComponent', () => {
       );
     });
 
-    it('logs master lookup errors', () => {
+    it('handles master lookup errors', () => {
       master.getVaccinationTypeAndDoseMaster.and.returnValue(
         throwingObs({ errorMessage: 'x' }),
       );
       component.beneficiaryDetails = { ageVal: 30 };
-      component.getVaccinationTypeAndDoseMaster();
-      expect(console.log).toHaveBeenCalledWith('error', 'x');
+      expect(() => component.getVaccinationTypeAndDoseMaster()).not.toThrow();
     });
 
     it('resolves dose and vaccine names from the master lists', () => {

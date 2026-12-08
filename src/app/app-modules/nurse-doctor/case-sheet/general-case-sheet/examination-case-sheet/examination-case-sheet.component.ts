@@ -127,16 +127,11 @@ export class ExaminationCaseSheetComponent
     }
     if (this.casesheetData && this.casesheetData.doctorData) {
       this.referDetails = this.casesheetData.doctorData.Refer;
-      console.log('refer', this.referDetails);
 
       if (
         this.referDetails &&
         this.referDetails.refrredToAdditionalServiceList
       ) {
-        console.log(
-          'institute',
-          this.referDetails.refrredToAdditionalServiceList,
-        );
         for (
           let i = 0;
           i < this.referDetails.refrredToAdditionalServiceList.length;
@@ -153,10 +148,6 @@ export class ExaminationCaseSheetComponent
           }
         }
       }
-      console.log(
-        'referDetailsForReferexamination',
-        JSON.stringify(this.casesheetData, null, 4),
-      );
     }
   }
   padLeft() {

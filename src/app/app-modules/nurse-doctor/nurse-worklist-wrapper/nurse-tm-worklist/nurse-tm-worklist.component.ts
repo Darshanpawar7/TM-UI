@@ -113,8 +113,6 @@ export class NurseTmWorklistComponent implements OnInit, DoCheck, OnDestroy {
   getNurseTMWorklist() {
     this.nurseService.getNurseTMWorklist().subscribe(
       (res: any) => {
-        console.log('resof tmnurse', JSON.stringify(res, null, 4));
-
         if (res.statusCode === 200 && res.data !== null) {
           res.data.map((item: any) => {
             const temp = this.getVisitStatus(item);
@@ -208,7 +206,6 @@ export class NurseTmWorklistComponent implements OnInit, DoCheck, OnDestroy {
   }
 
   loadNursePatientDetails(beneficiary: any) {
-    console.log('Beneficiary', beneficiary);
     this.sessionstorage.setItem('visitCode', beneficiary.visitCode);
     if (beneficiary.statusCode === 5) {
       this.confirmationService.alert(beneficiary.statusMessage);
@@ -255,7 +252,6 @@ export class NurseTmWorklistComponent implements OnInit, DoCheck, OnDestroy {
       this.dataSource.data = [];
       this.dataSource.paginator = this.paginator;
       this.beneficiaryList.forEach((item: any) => {
-        console.log('item', JSON.stringify(item, null, 4));
         for (const key in item) {
           if (
             key === 'beneficiaryID' ||
@@ -323,8 +319,6 @@ export class NurseTmWorklistComponent implements OnInit, DoCheck, OnDestroy {
       message = this.currentLanguageSet.alerts.info.cancelStatus;
     }
 
-    console.log(benFlowID, '', evt, '', this.beneficiaryList);
-
     let filteredBenIndex = -1;
     this.confirmationService
       .confirm('info', message, 'YES', 'NO')
@@ -381,18 +375,9 @@ export class NurseTmWorklistComponent implements OnInit, DoCheck, OnDestroy {
           // this.pagedList[index].benArrivedFlag = !evt.checked;
         }
       });
-
-    console.log(benFlowID, '', evt, '', this.beneficiaryList);
   }
 
   cancelTCRequest(beneficiary: any) {
-    console.log(
-      beneficiary.benFlowID,
-      beneficiary.beneficiaryRegID,
-      beneficiary.visitCode,
-      beneficiary.tCSpecialistUserID,
-    );
-
     this.confirmationService
       .confirm(
         'info',
@@ -436,7 +421,6 @@ export class NurseTmWorklistComponent implements OnInit, DoCheck, OnDestroy {
       if (result) {
         this.scheduleTC(beneficiary, result.tmSlot);
       }
-      console.log(JSON.stringify(result, null, 4));
     });
   }
   scheduleTC(beneficiary: any, tcRequest: any) {
@@ -452,8 +436,6 @@ export class NurseTmWorklistComponent implements OnInit, DoCheck, OnDestroy {
     };
     this.doctorService.scheduleTC(scedulerRequest).subscribe(
       (res: any) => {
-        console.log('res', res);
-
         if (res.statusCode === 200) {
           this.confirmationService.alert(
             this.currentLanguageSet.alerts.info.beneficiaryDetails,
@@ -471,7 +453,6 @@ export class NurseTmWorklistComponent implements OnInit, DoCheck, OnDestroy {
   }
 
   initiateTC(beneficiary: any) {
-    console.log('ben', beneficiary);
     if (beneficiary.benArrivedFlag) {
       this.doctorService
         .invokeSwymedCall(beneficiary.tCSpecialistUserID)
@@ -501,9 +482,7 @@ export class NurseTmWorklistComponent implements OnInit, DoCheck, OnDestroy {
     };
     this.doctorService
       .updateTCStartTime(tCStartTimeObj)
-      .subscribe((res: any) => {
-        console.log(res);
-      });
+      .subscribe((res: any) => {});
   }
   ngDoCheck() {
     this.assignSelectedLanguage();

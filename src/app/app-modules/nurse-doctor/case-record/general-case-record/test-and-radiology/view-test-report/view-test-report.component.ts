@@ -41,10 +41,8 @@ export class ViewTestReportComponent implements OnInit, DoCheck {
 
   testReport: any = [];
   ngOnInit() {
-    console.log('data', this.data);
     this.testReport = this.data;
     this.assignSelectedLanguage();
-    console.log('this.testReport ', this.testReport);
   }
 
   ngDoCheck() {

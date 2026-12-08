@@ -362,7 +362,6 @@ export class RegisterDemographicDetailsComponent
           null,
       },
     ];
-    console.log(this.demographicsMaster.otherLoc, 'zoneLocs------mm-------');
     this.demographicDetailsForm.patchValue({
       zoneID:
         (this.revisitData.i_bendemographics &&
@@ -446,8 +445,6 @@ export class RegisterDemographicDetailsComponent
       servicePointID: this.sessionstorage.getItem('servicePointID'),
       servicePointName: this.sessionstorage.getItem('servicePointName'),
     });
-
-    console.log(this.demographicsMaster, 'demographics master');
 
     if (
       this.demographicsMaster.otherLoc &&
@@ -558,7 +555,6 @@ export class RegisterDemographicDetailsComponent
         zoneName: this.demographicsMaster.otherLoc.zoneName,
       },
     ];
-    console.log(this.demographicsMaster.otherLoc, 'zoneLocs------mm-------');
     this.demographicDetailsForm.patchValue({
       zoneID: this.demographicsMaster.otherLoc.zoneID,
       zoneName: this.demographicsMaster.otherLoc.zoneName,
@@ -985,7 +981,6 @@ export class RegisterDemographicDetailsComponent
 
   /* Patch state, district and pincode based on ABHA result - JA354063 on 2/3/2022 */
   setPersonalDetailsFromABHA(abhaResponse: any) {
-    console.log('On abha search result', abhaResponse);
     this.updateStateName(abhaResponse.address.State);
     this.demographicDetailsForm.patchValue({
       pincode: abhaResponse.address.PinCode,

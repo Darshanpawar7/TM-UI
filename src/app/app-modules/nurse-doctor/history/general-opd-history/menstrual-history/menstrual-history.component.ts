@@ -173,7 +173,6 @@ export class MenstrualHistoryComponent implements OnInit, DoCheck, OnDestroy {
           history.data.MenstrualHistory
         ) {
           const temp = history.data.MenstrualHistory;
-          console.log('history.data.MenstrualHistory', temp);
 
           temp.menstrualCycleStatus =
             this.masterData.menstrualCycleStatus.filter((item: any) => {
@@ -268,8 +267,6 @@ export class MenstrualHistoryComponent implements OnInit, DoCheck, OnDestroy {
     return this.menstrualHistoryForm.controls['lMPDate'].value;
   }
   checkMenstrualCycleStatus() {
-    console.log('here in to check');
-
     if (this.visitType === 'ANC') {
       this.menstrualHistoryForm.patchValue({
         menstrualCycleStatusID: null,

@@ -110,21 +110,15 @@ export class TcSpecialistFutureWorklistComponent
   }
 
   pageChanged(event: any): void {
-    console.log('called', event);
     const startItem = (event.page - 1) * event.itemsPerPage;
     const endItem = event.page * event.itemsPerPage;
     this.pagedList = this.filteredBeneficiaryList.slice(startItem, endItem);
-    console.log('list', this.pagedList);
   }
   loadWorklist() {
     this.filterTerm = null;
     this.doctorService.getSpecialistFutureWorklist().subscribe(
       (data: any) => {
         if (data && data.statusCode === 200 && data.data) {
-          console.log(
-            'doctor future worklist',
-            JSON.stringify(data.data, null, 4),
-          );
           data.data.map((item: any) => {
             const temp = this.getVisitStatus(item);
             item.statusMessage = temp.statusMessage;
@@ -179,7 +173,6 @@ export class TcSpecialistFutureWorklistComponent
       this.dataSource.data = [];
       this.dataSource.paginator = this.paginator;
       this.beneficiaryList.forEach((item: any) => {
-        console.log('item', JSON.stringify(item, null, 4));
         for (const key in item) {
           if (
             key === 'beneficiaryID' ||

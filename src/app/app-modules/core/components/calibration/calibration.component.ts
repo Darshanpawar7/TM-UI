@@ -85,7 +85,6 @@ export class CalibrationComponent implements OnInit, DoCheck {
               });
               this.dataList = res.data.calibrationData;
               this.components.paginator = this.paginator;
-              console.log('component', this.components.data);
             } else {
               this.message = this.current_language_set.common.noRecordFound;
               this.components.data = [];
@@ -138,7 +137,6 @@ export class CalibrationComponent implements OnInit, DoCheck {
   }
 
   filterPreviousData(searchTerm: any) {
-    console.log('searchTerm', searchTerm);
     if (!searchTerm) {
       this.components.data = this.dataList;
       this.components.paginator = this.paginator;

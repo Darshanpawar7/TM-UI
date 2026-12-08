@@ -79,10 +79,6 @@ export class NurseService {
   ) {}
 
   getNurseWorklist() {
-    console.log(
-      'getNurseWorklistUrl',
-      this.sessionstorage.getItem('providerServiceID'),
-    );
     const serviceLineDetails: any =
       this.sessionstorage.getItem('serviceLineDetails');
     const vanID = JSON.parse(serviceLineDetails).vanID;
@@ -200,11 +196,6 @@ export class NurseService {
         beneficiaryRegID: this.sessionstorage.getItem('beneficiaryRegID'),
         providerServiceMapID: this.sessionstorage.getItem('providerServiceID'),
       },
-    );
-
-    console.log(
-      'Cancer Screening',
-      JSON.stringify(cancerVisitDetails, null, 4),
     );
 
     return this.http.post(
@@ -453,11 +444,6 @@ export class NurseService {
       },
     );
 
-    console.log(
-      'General Quick Consult',
-      JSON.stringify(generalQCVisitDetails, null, 4),
-    );
-
     return this.http.post(
       environment.saveNurseGeneralQuickConsult,
       generalQCVisitDetails,
@@ -513,10 +499,6 @@ export class NurseService {
       providerServiceMapID: this.sessionstorage.getItem('providerServiceID'),
     };
 
-    console.log(
-      'Nurse ANC Visit Details',
-      JSON.stringify(nurseANCVisitDetails, null, 4),
-    );
     return this.http.post(
       environment.saveNurseANCDetails,
       nurseANCVisitDetails,
@@ -1389,10 +1371,6 @@ export class NurseService {
       temp.complicationAtBirth = temp.complicationAtBirth.name;
     }
     const perinatalHistoryData = Object.assign({}, temp, otherDetails);
-    console.log(
-      'Perinatal History Data',
-      JSON.stringify(perinatalHistoryData, null, 4),
-    );
 
     return perinatalHistoryData;
   }
@@ -1663,11 +1641,6 @@ export class NurseService {
       providerServiceMapID: this.sessionstorage.getItem('providerServiceID'),
     };
 
-    console.log(
-      'Nurse General OPD Visit Details',
-      JSON.stringify(nurseGeneralOPDVisitDetails, null, 4),
-    );
-
     return this.http.post(
       environment.saveNurseGeneralOPDDetails,
       nurseGeneralOPDVisitDetails,
@@ -1771,11 +1744,6 @@ export class NurseService {
       providerServiceMapID: this.sessionstorage.getItem('providerServiceID'),
     };
 
-    console.log(
-      'Nurse NCD CARE Visit Details',
-      JSON.stringify(nurseGeneralOPDVisitDetails, null, 4),
-    );
-
     return this.http.post(
       environment.saveNurseNCDCareDetails,
       nurseGeneralOPDVisitDetails,
@@ -1819,11 +1787,6 @@ export class NurseService {
       beneficiaryRegID: this.sessionstorage.getItem('beneficiaryRegID'),
       providerServiceMapID: this.sessionstorage.getItem('providerServiceID'),
     };
-
-    console.log(
-      'Nurse Covid-19 Visit Details',
-      JSON.stringify(nurseGeneralOPDVisitDetails, null, 4),
-    );
 
     return this.http.post(
       environment.saveNurseCovidDetails,
@@ -1878,11 +1841,6 @@ export class NurseService {
       beneficiaryRegID: this.sessionstorage.getItem('beneficiaryRegID'),
       providerServiceMapID: this.sessionstorage.getItem('providerServiceID'),
     };
-
-    console.log(
-      'Nurse PNC Visit Details',
-      JSON.stringify(nursePNCVisitDetails, null, 4),
-    );
 
     return this.http.post(
       environment.savePNCNurseDetailsUrl,

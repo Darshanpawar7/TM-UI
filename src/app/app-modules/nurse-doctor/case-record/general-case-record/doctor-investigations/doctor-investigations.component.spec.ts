@@ -248,11 +248,11 @@ describe('DoctorInvestigationsComponent', () => {
       expect(component.VisualAcuityMandatory).toBeTrue();
     });
 
-    it('logs doctor master data', () => {
+    it('does not log doctor master data', () => {
       const log = spyOn(console, 'log');
       fixture.detectChanges();
       s['doctorMaster'].next({ a: 1 });
-      expect(log).toHaveBeenCalledWith('doctor master', { a: 1 });
+      expect(log).not.toHaveBeenCalled();
     });
 
 
@@ -440,9 +440,7 @@ describe('DoctorInvestigationsComponent', () => {
       );
       fixture.detectChanges();
       expect(idrs.diabetesSelected).toBe(0);
-      expect(log).toHaveBeenCalledWith(
-        'No data avaiable from MMU investigations',
-      );
+      expect(log).not.toHaveBeenCalled();
     });
 
     it('alerts on failed MMU response', () => {

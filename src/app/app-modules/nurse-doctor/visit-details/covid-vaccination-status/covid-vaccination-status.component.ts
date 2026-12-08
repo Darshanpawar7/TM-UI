@@ -176,9 +176,7 @@ export class CovidVaccinationStatusComponent implements OnInit, DoCheck {
           }
         }
       },
-      (err) => {
-        console.log('error', err.errorMessage);
-      },
+      (err) => {},
     );
   }
 
@@ -210,9 +208,7 @@ export class CovidVaccinationStatusComponent implements OnInit, DoCheck {
             }
           }
         },
-        (err) => {
-          console.log('error', err.errorMessage);
-        },
+        (err) => {},
       );
   }
 

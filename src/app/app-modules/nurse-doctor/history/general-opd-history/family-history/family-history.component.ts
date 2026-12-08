@@ -237,7 +237,6 @@ export class FamilyHistoryComponent implements OnInit, DoCheck, OnDestroy {
 
     this.previousSelectedDiseaseList[i] = disease;
     //To disable the fields
-    console.log('%%%%%%%%%%%%%%%%%%%%%%%%%%%%', disease);
 
     if (disease.diseaseType !== 'Nil' && disease.diseaseType !== 'None') {
       familyDiseaseForm?.get('familyMembers')?.enable();

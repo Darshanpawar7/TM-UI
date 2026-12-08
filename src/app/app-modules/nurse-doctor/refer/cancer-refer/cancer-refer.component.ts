@@ -138,8 +138,6 @@ export class CancerReferComponent implements OnInit, DoCheck, OnDestroy {
       .getCaseRecordAndReferDetails(beneficiaryRegID, visitID, visitCategory)
       .subscribe((res: any) => {
         if (res && res.statusCode === 200 && res.data && res.data.diagnosis) {
-          console.log('referdetails', res.data.diagnosis);
-
           this.patchReferDetails(res.data.diagnosis);
         }
       });
@@ -165,7 +163,6 @@ export class CancerReferComponent implements OnInit, DoCheck, OnDestroy {
     }
     referDetails.refrredToAdditionalServiceList = temp.slice();
 
-    console.log('referDetails', referDetails);
     const referedToInstitute = this.higherHealthcareCenter.filter(
       (item: any) => {
         return item.institutionID === referDetails.referredToInstituteID;
@@ -174,12 +171,10 @@ export class CancerReferComponent implements OnInit, DoCheck, OnDestroy {
     if (referedToInstitute) {
       referDetails.referredToInstituteID = referedToInstitute.institutionID;
     }
-    console.log('referredDet=' + referDetails);
     referDetails.revisitDate = this.revisitDate;
     referDetails.referralReason = this.referralReason;
     this.referForm.patchValue({ referralReason: referDetails.referralReason });
     this.referForm.patchValue(referDetails);
-    console.log('referralReason', referDetails);
   }
   get RevisitDate() {
     return this.referForm.get('revisitDate');

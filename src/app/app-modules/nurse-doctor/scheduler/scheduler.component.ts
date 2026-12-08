@@ -89,14 +89,12 @@ export class SchedulerComponent implements OnInit, DoCheck {
   scheduledData: any = null;
   ngOnInit() {
     this.assignSelectedLanguage();
-    console.log('this.dialogData', this.dialogData);
     if (this.dialogData) {
       this.scheduledData = this.dialogData;
     } else {
       this.today = new Date();
       this.schedulerDate = new Date();
       this.schedulerForm = this.createSchedulerForm();
-      console.log('this.dialogData 2', this.dialogData);
     }
   }
   clearScheduledSlot() {
@@ -289,7 +287,6 @@ export class SchedulerComponent implements OnInit, DoCheck {
         schedulerForm: this.schedulerForm.value,
         tmSlot: tmSlot,
       });
-      console.log('modalData', modalData);
 
       this.sessionstorage.setItem('setComorbid', 'true');
       this.ansComorbid = this.sessionstorage.getItem('setComorbid');

@@ -162,9 +162,9 @@ describe('SetPasswordComponent', () => {
     expect(navigate).toHaveBeenCalledWith(['/reset-password']);
   });
 
-  it('errorCallback just logs', () => {
+  it('errorCallback does not log', () => {
     const log = spyOn(console, 'log');
     component.errorCallback('x');
-    expect(log).toHaveBeenCalledWith('x');
+    expect(log).not.toHaveBeenCalled();
   });
 });

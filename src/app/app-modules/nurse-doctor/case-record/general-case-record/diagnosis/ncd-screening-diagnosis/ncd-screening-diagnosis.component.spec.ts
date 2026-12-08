@@ -264,7 +264,7 @@ describe('NcdScreeningDiagnosisComponent', () => {
       expect(
         component.generalDiagnosisForm.getRawValue().diabetesConfirmed,
       ).toBeTrue();
-      expect(log).toHaveBeenCalledWith('confirm diseases');
+      expect(log).not.toHaveBeenCalled();
     });
 
   });

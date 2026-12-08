@@ -295,11 +295,6 @@ export class PncDiagnosisComponent
     this.handleDiagnosisData(diagnosis);
   }
   handleDiagnosisData(diagnosis: any) {
-    console.log(
-      'provisionalDiagnosisDataList dia',
-      diagnosis.provisionalDiagnosisList,
-    );
-
     if (
       diagnosis.provisionalDiagnosisList &&
       diagnosis.provisionalDiagnosisList.length > 0
@@ -318,8 +313,6 @@ export class PncDiagnosisComponent
     const provisionalDiagnosisList = this.generalDiagnosisForm.controls[
       'provisionalDiagnosisList'
     ] as FormArray;
-
-    console.log('provisionalDiagnosisDataList', provisionalDiagnosisDataList);
 
     for (let i = 0; i < provisionalDiagnosisDataList.length; i++) {
       provisionalDiagnosisList.at(i).patchValue({
@@ -340,7 +333,6 @@ export class PncDiagnosisComponent
     const confirmatoryDiagnosisList = this.generalDiagnosisForm.controls[
       'confirmatoryDiagnosisList'
     ] as FormArray;
-    console.log('confirmatoryDiagnosisDataList', confirmatoryDiagnosisDataList);
 
     for (let i = 0; i < confirmatoryDiagnosisDataList.length; i++) {
       confirmatoryDiagnosisList.at(i).patchValue({

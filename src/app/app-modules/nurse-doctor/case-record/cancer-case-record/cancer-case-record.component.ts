@@ -26,7 +26,6 @@ import {
   Input,
   OnDestroy,
   DoCheck,
-  AfterViewInit,
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormGroup } from '@angular/forms';
@@ -42,9 +41,7 @@ import { SessionStorageService } from 'Common-UI/src/registrar/services/session-
   templateUrl: './cancer-case-record.component.html',
   styleUrls: ['./cancer-case-record.component.css'],
 })
-export class CancerCaseRecordComponent
-  implements OnInit, OnDestroy, DoCheck, AfterViewInit
-{
+export class CancerCaseRecordComponent implements OnInit, OnDestroy, DoCheck {
   lineChartOptions: any = {
     responsive: true,
     maintainAspectRatio: false,
@@ -177,10 +174,6 @@ export class CancerCaseRecordComponent
     this.current_language_set = getLanguageJson.currentLanguageObject;
   }
 
-  ngAfterViewInit() {
-    console.log(this.currentVitals, 'graph');
-  }
-
   ngOnDestroy() {
     if (this.beneficiaryDetailsSubscription)
       this.beneficiaryDetailsSubscription.unsubscribe();
@@ -220,13 +213,10 @@ export class CancerCaseRecordComponent
       );
   }
   getGraphData(ben: any) {
-    console.log(ben, 'ben data');
-
     this.doctorService
       .getCancerVitalsDetails(ben.beneficiaryRegID, ben.benVisitID)
       .subscribe((res: any) => {
         if (res.statusCode === 200 && res.data) {
-          console.log('graphPloy', res);
           this.movegraphData(res.data.GraphData);
         }
       });
@@ -272,7 +262,6 @@ export class CancerCaseRecordComponent
         this.callBloodGlucoseGraph(graphObject);
         break;
       default:
-        console.log('type', type);
         break;
     }
   }
@@ -303,7 +292,6 @@ export class CancerCaseRecordComponent
     const systolic: any = [];
     const diastolic: any = [];
 
-    console.log(bpList, 'bpList');
     if (bpList && bpList.length) {
       bpList = bpList.reverse();
       const k = Object.assign([], bpList);
@@ -312,7 +300,6 @@ export class CancerCaseRecordComponent
         // to get a value that is either negative, positive, or zero.
         return +new Date(b.date) - +new Date(a.date);
       });
-      console.log(k, 'dated');
       k.forEach((element: any) => {
         if (element.date && element.avgDysBP && element.avgSysBP) {
           systolic.push(element.avgSysBP);
@@ -328,7 +315,6 @@ export class CancerCaseRecordComponent
   }
 
   plotWeightGraph(weightList: any) {
-    console.log(weightList, 'weightListCall');
     const data: any = [];
     const k = Object.assign([], weightList);
     k.sort(function (a: any, b: any) {
@@ -336,7 +322,6 @@ export class CancerCaseRecordComponent
       // to get a value that is either negative, positive, or zero.
       return +new Date(b.date) - +new Date(a.date);
     });
-    console.log(k, 'dated');
     if (k && k.length) {
       // weightList = weightList.reverse();
       k.forEach((element: any) => {
@@ -350,7 +335,6 @@ export class CancerCaseRecordComponent
   }
 
   plotBloodSugarGraph(bgList: any) {
-    console.log(bgList, 'bgList....');
     const postPrandial: any = [];
     const fasting: any = [];
     const random: any = [];
@@ -360,7 +344,6 @@ export class CancerCaseRecordComponent
       // to get a value that is either negative, positive, or zero.
       return +new Date(b.date) - +new Date(a.date);
     });
-    console.log(k, 'dated');
     if (k && k.length) {
       // k = k.reverse();
       k.forEach((element: any) => {
@@ -391,7 +374,6 @@ export class CancerCaseRecordComponent
       .getCaseRecordAndReferDetails(beneficiaryRegID, visitID, visitCategory)
       .subscribe((res: any) => {
         if (res && res.statusCode === 200 && res.data && res.data.diagnosis) {
-          console.log('res.data for cancer', res.data);
           this.patchDiagnosisDetails(res.data.diagnosis);
         }
       });
@@ -448,11 +430,8 @@ export class CancerCaseRecordComponent
   hideMMUFetch = false;
   getMMUHistory() {
     this.doctorService.getMMUHistory().subscribe((data: any) => {
-      console.log('data', data);
-
       if (data.statusCode === 200) {
         this.hideMMUFetch = true;
-        console.log('dataget', data);
         this.historyOfMMU = data.data;
         this.filteredMMUHistory = data.data;
         this.previousMMUHistoryPageChanged({
@@ -484,13 +463,11 @@ export class CancerCaseRecordComponent
 
   previousMMUHistoryPagedList: any = [];
   previousMMUHistoryPageChanged(event: any): void {
-    console.log('called', event);
     const startItem = (event.page - 1) * event.itemsPerPage;
     const endItem = event.page * event.itemsPerPage;
     this.previousMMUHistoryPagedList = this.filteredMMUHistory.slice(
       startItem,
       endItem,
     );
-    console.log('list', this.previousMMUHistoryPagedList);
   }
 }

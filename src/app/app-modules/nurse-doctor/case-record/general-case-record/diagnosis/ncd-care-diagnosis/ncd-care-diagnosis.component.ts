@@ -137,7 +137,6 @@ export class NcdCareDiagnosisComponent implements OnInit, DoCheck {
   }
 
   patchDiagnosisDetails(diagnosis: any) {
-    console.log('diagnosis', diagnosis);
     if (
       diagnosis !== undefined &&
       diagnosis.ncdScreeningConditionArray !== undefined &&
@@ -164,13 +163,10 @@ export class NcdCareDiagnosisComponent implements OnInit, DoCheck {
     const diagnosisArrayList = this.generalDiagnosisForm.controls[
       'provisionalDiagnosisList'
     ] as FormArray;
-    console.log('from diagnosis' + provisionalDiagnosis[0].term);
     if (
       provisionalDiagnosis[0].term !== '' &&
       provisionalDiagnosis[0].conceptID !== ''
     ) {
-      console.log('from diagnosis second' + provisionalDiagnosis[0].term);
-
       for (let i = 0; i < savedDiagnosisData.length; i++) {
         diagnosisArrayList.at(i).patchValue({
           viewProvisionalDiagnosisProvided: savedDiagnosisData[i].term,

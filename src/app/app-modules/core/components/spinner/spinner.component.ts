@@ -20,7 +20,7 @@
  * along with this program.  If not, see https://www.gnu.org/licenses/.
  */
 
-import { Component, Input, OnChanges, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { SpinnerService, SpinnerState } from '../../services';
 import { Subscription } from 'rxjs';
 
@@ -29,7 +29,7 @@ import { Subscription } from 'rxjs';
   templateUrl: './spinner.component.html',
   styleUrls: ['./spinner.component.css'],
 })
-export class SpinnerComponent implements OnInit, OnChanges, OnDestroy {
+export class SpinnerComponent implements OnInit, OnDestroy {
   @Input()
   role!: string;
 
@@ -43,15 +43,10 @@ export class SpinnerComponent implements OnInit, OnChanges, OnDestroy {
     this.spinnerStateChanged = this.spinnerService.spinnerState.subscribe(
       (state: SpinnerState) => {
         if (this.visible !== state.show) {
-          console.log('spinner called once');
           this.visible = state.show;
         }
       },
     );
-  }
-
-  ngOnChanges() {
-    console.log('I am groot', this.role);
   }
 
   ngOnDestroy() {

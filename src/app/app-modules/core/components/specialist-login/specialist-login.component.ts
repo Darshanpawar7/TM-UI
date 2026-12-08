@@ -42,7 +42,6 @@ export class SpecialistLoginComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    console.log(' this.data', this.data);
     this.specialistTMLoginForm = this.createSpecialistTMLoginForm();
 
     if (this.sessionstorage.getItem('swymedLogin')) {

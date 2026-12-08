@@ -303,7 +303,6 @@ export class RegistrationComponent
   loadMasterDataObservable() {
     this.masterDataSubscription =
       this.registrarService.registrationMasterDetails$.subscribe((res) => {
-        console.log('Registrar master data', res);
         if (res !== null) {
           this.masterData = Object.assign({}, res);
           this.govIDMaster = Object.assign({}, res);
@@ -467,8 +466,6 @@ export class RegistrationComponent
       registrationForm.controls['otherDetailsForm']
     );
 
-    console.log(personalForm, 'personalForm');
-
     Object.keys(personalForm.controls).forEach((control) => {
       if (!personalForm.controls[control].valid) {
         if (control === 'maritalStatus') {
@@ -608,7 +605,6 @@ export class RegistrationComponent
       registrationForm.controls['otherDetailsForm']
     );
 
-    console.log(personalForm, 'personalForm');
     Object.keys(personalForm.controls).forEach((control) => {
       if (!personalForm.controls[control].valid) {
         if (
@@ -852,10 +848,10 @@ export class RegistrationComponent
     phoneMaps[0]['parkingPlaceID'] = servicePointDetails.parkingPlaceID;
     phoneMaps[0]['createdBy'] = this.sessionstorage.getItem('userName');
 
-    console.log(JSON.stringify(iEMRForm, null, 4), ' biEMRFOrm');
-    this.registrarService.submitBeneficiary(iEMRForm).subscribe((res: any) => {
-      if (res.statusCode === 200) {
-        this.confirmationService.alert(res.data.response, 'success');
+    this.registrarService.submitBeneficiary(iEMRForm).subscribe(
+      (res: any) => {
+        if (res.statusCode === 200) {
+          this.confirmationService.alert(res.data.response, 'success');
         if (this.checkValidHealthID('save')) {
           const txt = res.data.response;
           const numb = txt.replace(/\D/g, '');
@@ -873,15 +869,15 @@ export class RegistrationComponent
             (otherDetailsForm.controls['healthId'].value !== undefined &&
               otherDetailsForm.controls['healthId'].value !== null) ||
             (otherDetailsForm.controls['healthIdNumber'].value !== undefined &&
-              otherDetailsForm.controls['healthIdNumber'].value !== null)
-          ) {
-            this.registrarService.mapHealthId(reqObj).subscribe((res: any) => {
-              if (res.statusCode === 200) {
-                console.log('res', res);
-              } else {
-                this.confirmationService.alert(
-                  this.currentLanguageSet.alerts.info.issueInSavngData,
-                  'error',
+                otherDetailsForm.controls['healthIdNumber'].value !== null)
+            ) {
+              this.registrarService
+                .mapHealthId(reqObj)
+                .subscribe((res: any) => {
+                  if (res.statusCode !== 200) {
+                    this.confirmationService.alert(
+                      this.currentLanguageSet.alerts.info.issueInSavngData,
+                      'error',
                 );
               }
             });
@@ -910,7 +906,6 @@ export class RegistrationComponent
   updateBeneficiarynPassToNurse(passToNurse = true) {
     const iEMRForm: any = this.updateBenDataManipulation();
     iEMRForm['passToNurse'] = passToNurse;
-    console.log(JSON.stringify(iEMRForm, null, 4), 'iEMRFOrm');
     const otherDetailsForm = <FormGroup>(
       this.beneficiaryRegistrationForm.controls['otherDetailsForm']
     );
@@ -941,9 +936,7 @@ export class RegistrationComponent
               otherDetailsForm.controls['healthIdNumber'].value !== null)
           ) {
             this.registrarService.mapHealthId(reqObj).subscribe((res: any) => {
-              if (res.statusCode === 200) {
-                console.log('res', res);
-              } else {
+              if (res.statusCode !== 200) {
                 this.confirmationService.alert(
                   this.currentLanguageSet.alerts.info.issueInSavngData,
                   'error',
@@ -981,7 +974,6 @@ export class RegistrationComponent
       const iEMRForm: any = this.updateBenDataManipulation();
       iEMRForm['passToNurse'] = passToNurse;
 
-      console.log(JSON.stringify(iEMRForm, null, 4), 'iEMRFOrm');
       this.registrarService
         .updateBeneficiary(iEMRForm)
         .subscribe((res: any) => {
@@ -1010,9 +1002,7 @@ export class RegistrationComponent
                 this.registrarService
                   .mapHealthId(reqObj)
                   .subscribe((res: any) => {
-                    if (res.statusCode === 200) {
-                      console.log('res', res);
-                    } else {
+                    if (res.statusCode !== 200) {
                       this.confirmationService.alert(
                         this.currentLanguageSet.alerts.info.issueInSavngData,
                         'error',
@@ -1049,7 +1039,6 @@ export class RegistrationComponent
     phoneMaps[0]['vanID'] = servicePointDetails.vanID;
     phoneMaps[0]['parkingPlaceID'] = servicePointDetails.parkingPlaceID;
     phoneMaps[0]['modifiedBy'] = this.sessionstorage.getItem('userName');
-    console.log(JSON.stringify(iEMRForm, null, 4), 'iEMRFOrmupdate');
     return iEMRForm;
   }
 
@@ -1236,12 +1225,6 @@ export class RegistrationComponent
     const iEMRids: any = [];
     const govArr: any = [];
     const otherGovArr: any = [];
-    console.log(
-      this.govIDMaster,
-      'govMaster',
-      this.otherGovIDMaster,
-      'otherGovMaster',
-    );
     this.govIDMaster.filter(function (item: any) {
       const i = govArr.findIndex(
         (x: any) => x.govtIdentityTypeID === item.govtIdentityTypeID,
@@ -1261,7 +1244,6 @@ export class RegistrationComponent
       }
       return null;
     });
-    console.log(govArr, 'new', otherGovArr, 'nw');
 
     govID.forEach((gov: any) => {
       govArr.forEach((id: any) => {
@@ -1403,7 +1385,6 @@ export class RegistrationComponent
       });
     });
 
-    console.log('before return', iEMRids);
     if (iEMRids.length) {
       return iEMRids;
     } else {
@@ -1442,9 +1423,6 @@ export class RegistrationComponent
       this.beneficiaryRegistrationForm.value.otherDetailsForm,
     );
     const iEMRids = this.iEMRids(othersForm.govID, othersForm.otherGovID);
-    console.log(iEMRids, 'ids our');
-    console.log(personalForm, demographicsForm, othersForm, 'forms');
-    console.log('submiting form', this.beneficiaryRegistrationForm.value);
 
     const finalForm = {
       firstName: personalForm.firstName,
@@ -1568,12 +1546,10 @@ export class RegistrationComponent
         }
       });
     });
-    console.log('before return', iEMRids);
     return iEMRids;
   }
 
   canDeactivate(): Observable<boolean> {
-    console.log('deactivate called');
     if (this.beneficiaryRegistrationForm.dirty)
       return this.confirmationService.confirm(
         `info`,
@@ -1600,7 +1576,6 @@ export class RegistrationComponent
     const newDate = [date.getFullYear(), mnth, day].join('-');
     const date1 = new Date(newDate);
 
-    console.log('value1', demographicsForm.controls['addressLine3'].value);
     //combining address
     let addessValue = null;
     if (
@@ -1639,7 +1614,6 @@ export class RegistrationComponent
       });
     }
 
-    console.log('date1', personalForm.controls['gender'].value);
     const dialogRef = this.dialog.open(HealthIdOtpGenerationComponent, {
       height: '250px',
       width: '420px',
@@ -1671,7 +1645,6 @@ export class RegistrationComponent
     });
 
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('result', result);
       if (result) {
         (<FormGroup>(
           this.beneficiaryRegistrationForm.controls['otherDetailsForm']
@@ -1730,7 +1703,6 @@ export class RegistrationComponent
       },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('result', result);
       if (result) {
         if (result.clearHealthID === true) {
           (<FormGroup>(

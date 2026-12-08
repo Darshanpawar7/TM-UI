@@ -66,7 +66,6 @@ export class RedirInComponent implements OnInit, DoCheck {
           ? 'English'
           : params['currentLanguage'];
     });
-    console.log('resolve', resolve);
     if (language !== undefined) sessionStorage.setItem('setLanguage', language);
     if (resolve) {
       this.confirmationService.alert('Items Dispensed', 'info');

@@ -274,8 +274,6 @@ export class CancerExaminationComponent
         return arr.indexOf(item) === -1;
       });
 
-      console.log('there', other, temp);
-
       if (other.length > 0) {
         examinationDetails.oralExamination.otherLesionType = other[0];
         temp.push('Any other lesion');

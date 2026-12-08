@@ -140,10 +140,8 @@ export class SearchDialogComponent implements OnInit, DoCheck {
   loadMasterDataObservable() {
     this.masterDataSubscription =
       this.registrarService.registrationMasterDetails$.subscribe((res) => {
-        console.log('Registrar master data', res);
         if (res !== null) {
           this.masterData = Object.assign({}, res);
-          console.log(this.masterData, 'masterDataall');
           this.getStatesData();
           this.govtIDData();
         }
@@ -160,7 +158,6 @@ export class SearchDialogComponent implements OnInit, DoCheck {
         this.newSearchForm.controls['genderName'] = element.genderName;
       }
     });
-    console.log(this.newSearchForm.controls, 'csdvde');
   }
 
   /**
@@ -168,7 +165,6 @@ export class SearchDialogComponent implements OnInit, DoCheck {
    */
 
   govtIDData() {
-    console.log(this.masterData, 'govtidddds');
     const govID = this.masterData.govIdEntityMaster;
     const otherGovID = this.masterData.otherGovIdEntityMaster;
 
@@ -176,7 +172,6 @@ export class SearchDialogComponent implements OnInit, DoCheck {
       govID.push(element);
     });
     this.govtIDs = govID;
-    console.log(this.govtIDs, 'idsss');
   }
 
   location: any;
@@ -186,7 +181,6 @@ export class SearchDialogComponent implements OnInit, DoCheck {
   getStatesData() {
     const location: any = this.sessionstorage.getItem('location');
     this.location = JSON.parse(location);
-    console.log(location, 'gotit');
     if (location) {
       this.states = this.location.stateMaster;
       if (location.otherLoc) {

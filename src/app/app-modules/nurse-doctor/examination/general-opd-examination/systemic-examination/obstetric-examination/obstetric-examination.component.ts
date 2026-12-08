@@ -251,7 +251,6 @@ export class ObstetricExaminationComponent
   }
 
   get SFH() {
-    console.log('sfh');
     return this.obstetricExaminationForANCForm.controls['sfh'].value;
   }
 

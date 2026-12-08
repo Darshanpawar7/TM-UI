@@ -87,7 +87,6 @@ describe('DiagnosisSearchComponent', () => {
   it('renders the template', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement).toBeTruthy();
-    component.ngOnChanges();
   });
 
   it('does not search terms with 2 or fewer characters', () => {

@@ -91,7 +91,6 @@ export class SignsAndSymptomsComponent implements OnInit, OnDestroy, DoCheck {
   }
 
   getLymphNodes(): AbstractControl[] | null {
-    console.log('getLymnNodes', this.signsForm);
     const lymphNodesControl = this.signsForm.get('lymphNodes');
     return lymphNodesControl instanceof FormArray
       ? lymphNodesControl.controls

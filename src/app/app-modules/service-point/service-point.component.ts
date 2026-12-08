@@ -141,7 +141,6 @@ export class ServicePointComponent implements OnInit, DoCheck {
   }
 
   filterVanList(vanServicepointDetails: any) {
-    console.log('vanServicepointDetails', vanServicepointDetails);
     this.vansList = vanServicepointDetails.filter((item: any) => {
       if (item.vanSession === '3') {
         return item.vanSession;
@@ -159,10 +158,7 @@ export class ServicePointComponent implements OnInit, DoCheck {
   }
 
   getServiceLineDetails() {
-    console.log('van list', this.vansList);
-
     const selectedVanID = this.servicePointForm.get('vanID')?.value;
-    console.log('selected Van ID', selectedVanID);
 
     const serviceLineDetails: any = this.vansList.find(
       (van: any) => van.vanID === selectedVanID,
@@ -193,7 +189,6 @@ export class ServicePointComponent implements OnInit, DoCheck {
   }
 
   routeToDesignation(designation: any) {
-    console.log('designation', designation);
     switch (designation) {
       case 'Registrar':
         this.router.navigate(['/registrar/registration']);
@@ -253,7 +248,6 @@ export class ServicePointComponent implements OnInit, DoCheck {
   }
 
   fetchDistrictsOnStateSelection(stateID: any) {
-    console.log('stateID', stateID);
     if (stateID) {
       this.statesList.forEach((item: any) => {
         if (item.stateID === stateID)

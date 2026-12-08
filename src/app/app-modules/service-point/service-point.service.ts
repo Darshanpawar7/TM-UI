@@ -41,7 +41,6 @@ export class ServicePointService {
   getMMUDemographics() {
     const serviceLineDetails =
       this.sessionstorage.getItem('serviceLineDetails');
-    console.log('service line details:', serviceLineDetails);
     const vanID =
       serviceLineDetails !== null && serviceLineDetails !== undefined
         ? JSON.parse(serviceLineDetails).vanID

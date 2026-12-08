@@ -88,7 +88,6 @@ export class GeneralOpdHistoryComponent
     this.loadFormData();
     this.assignSelectedLanguage();
     this.getBeneficiaryDetails();
-    console.log('visit', this.visitCategory);
   }
 
   loadFormData() {

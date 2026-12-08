@@ -387,17 +387,13 @@ describe('PrescriptionComponent', () => {
         );
       });
 
-      it('logs errors on bad status or failure', () => {
+      it('handles bad status or failure without opening a dialog', () => {
         doctor.getMMUData.and.returnValue(of({ statusCode: 500 }));
         component.loadMMUPrescription();
         doctor.getMMUData.and.returnValue(
           throwingObs({ errorMessage: 'boom' }),
         );
-        component.loadMMUPrescription();
-        expect(console.log).toHaveBeenCalledWith(
-          'Error in fetching MMU Prescription details',
-        );
-        expect(console.log).toHaveBeenCalledWith('boom');
+        expect(() => component.loadMMUPrescription()).not.toThrow();
         expect(dialog.open).not.toHaveBeenCalled();
       });
     });

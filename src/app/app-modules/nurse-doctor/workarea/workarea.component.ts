@@ -304,16 +304,10 @@ export class WorkareaComponent
         if (this.specialistFlag === 1) {
           this.doctorSaveAndTCSave = this.current_language_set.common.submit;
           this.isDoctorSave = true;
-          console.log(
-            'here for submit' + this.current_language_set.common.submit,
-          );
         } else if (this.specialistFlag === 3) {
           this.doctorUpdateAndTCSubmit =
             this.current_language_set.common.update;
           this.isDoctorUpdate = true;
-          console.log(
-            'here for update' + this.current_language_set.common.update,
-          );
         }
       } else {
         this.isDoctorUpdate = true;
@@ -323,9 +317,6 @@ export class WorkareaComponent
         } else {
           this.doctorUpdateAndTCSubmit =
             this.current_language_set.common.update;
-          console.log(
-            'here for update' + this.current_language_set.common.update,
-          );
         }
       }
     } else {
@@ -335,9 +326,6 @@ export class WorkareaComponent
         this.doctorSaveAndTCSave = this.current_language_set.common.submit;
       } else {
         this.doctorUpdateAndTCSubmit = this.current_language_set.common.update;
-        console.log(
-          'here for update' + this.current_language_set.common.update,
-        );
         this.isDoctorUpdate = true;
       }
     }
@@ -373,7 +361,6 @@ export class WorkareaComponent
         'visitCategory'
       ].valueChanges.subscribe((categoryValue: any) => {
         if (categoryValue) {
-          console.log(categoryValue, 'categoryValue');
           this.schedulerData = null;
           this.schedulerFormData = null;
 
@@ -1031,7 +1018,6 @@ export class WorkareaComponent
         investigationForm,
         temp,
       );
-    console.log('testsPrescribed', this.testsPrescribed);
   }
   submitDoctorDiagnosisForm() {
     this.disableSubmitButton = true;
@@ -1056,7 +1042,6 @@ export class WorkareaComponent
       this.submitNCDScreeningDiagnosisForm();
   }
   submitNCDScreeningDiagnosisForm() {
-    console.log('patientMedicalForm', this.patientMedicalForm);
     if (this.checkNCDScreeningRequiredData(this.patientMedicalForm)) {
       const temp = {
         beneficiaryRegID: this.beneficiaryRegID,
@@ -1084,19 +1069,9 @@ export class WorkareaComponent
               this.doctorService
                 .updateIDRSDetails(idrsFormDetails, this.visitCategory)
                 .subscribe(
-                  (res) => {
-                    console.log('updated Idrs value in diagnosis', res);
-                  },
-                  (err) => {
-                    console.log(err, 'error');
-                  },
+                  (res) => {},
+                  (err) => {},
                 );
-              console.log(
-                'IDRS',
-                <FormGroup>(
-                  this.patientMedicalForm.controls['idrsScreeningForm'].value
-                ),
-              );
               this.patientMedicalForm.reset();
               this.router.navigate(['/nurse-doctor/doctor-worklist']);
               sessionStorage.removeItem('instFlag');
@@ -1200,12 +1175,8 @@ export class WorkareaComponent
                 this.doctorService
                   .updateIDRSDetails(idrsFormDetails, this.visitCategory)
                   .subscribe(
-                    (res) => {
-                      console.log('updated Idrs value in diagnosis', res);
-                    },
-                    (err) => {
-                      console.log(err, 'error');
-                    },
+                    (res) => {},
+                    (err) => {},
                   );
                 this.patientMedicalForm.reset();
                 sessionStorage.removeItem('instFlag');
@@ -1515,8 +1486,6 @@ export class WorkareaComponent
       medicalForm.controls['patientCaseRecordForm']
     );
 
-    console.log('medicalForm', medicalForm);
-
     const examinationForm = <FormGroup>(
       this.patientMedicalForm.controls['patientExaminationForm']
     );
@@ -1537,7 +1506,6 @@ export class WorkareaComponent
       }
     }
 
-    console.log('pncForm', pncForm);
     if (this.visitCategory === 'PNC') {
       if (pncForm.controls['deliveryPlace'].errors) {
         required.push(this.current_language_set.pncData.placeofDelivery);
@@ -1806,7 +1774,6 @@ export class WorkareaComponent
         );
       }
     }
-    console.log('attendant', this.attendant);
 
     if (
       this.visitCategory === 'COVID-19 Screening' &&
@@ -1816,7 +1783,6 @@ export class WorkareaComponent
         this.patientMedicalForm.controls['patientCaseRecordForm']
       );
       const diagForm1 = <FormGroup>diagForm.controls['generalDiagnosisForm'];
-      console.log('diag', diagForm1);
       if (diagForm1.controls['doctorDiagnosis'].errors) {
         required.push(this.current_language_set.doctorDiagnosis);
       }
@@ -1826,7 +1792,6 @@ export class WorkareaComponent
       const historyForm = <FormGroup>(
         this.patientMedicalForm.controls['patientHistoryForm']
       );
-      console.log('HistoryForm', historyForm);
       const historyForm2 = <FormGroup>(
         historyForm.controls['comorbidityHistory']
       );
@@ -1887,7 +1852,6 @@ export class WorkareaComponent
         const ANCVitalsForm = <FormGroup>(
           medicalForm.controls['patientVitalsForm']
         );
-        console.log('ANCCaseRecordForm', ANCVitalsForm);
         if (this.rbsPresent > 0) {
           let investigationCount = 0;
           const labTestArray =
@@ -2019,7 +1983,6 @@ export class WorkareaComponent
       }
     }
 
-    console.log('referForm', referForm);
     if (this.attendant === 'doctor' || this.designation === 'TC Specialist') {
       if (referForm.controls['refrredToAdditionalServiceList'].value !== null) {
         if (
@@ -2046,7 +2009,6 @@ export class WorkareaComponent
       }
     }
 
-    console.log(examinationForm, 'examinationForm');
     if (examinationForm !== undefined && examinationForm !== null) {
       const generalExaminationForm = <FormGroup>(
         examinationForm.controls['generalExaminationForm']
@@ -2147,8 +2109,6 @@ export class WorkareaComponent
     const vitalsForm = <FormGroup>medicalForm.controls['patientVitalsForm'];
     const referForm = <FormGroup>medicalForm.controls['patientReferForm'];
     const required = [];
-
-    console.log('medicalCancer', medicalForm);
 
     if (vitalsForm !== undefined && vitalsForm !== null) {
       if (vitalsForm.controls['systolicBP_1stReading'].errors) {
@@ -2330,10 +2290,6 @@ export class WorkareaComponent
     if (familyMember !== familyDiseasesLength) {
       required.push(this.current_language_set.familyMemberInFamilyHistory);
     }
-    console.log(
-      'required',
-      <FormGroup>medicalForm.controls['idrsScreeningForm'],
-    );
     if (ncdIDRSScreeningForm.controls['requiredList'].value !== null) {
       const ar = ncdIDRSScreeningForm.controls['requiredList'].value;
       for (let i = 0; i < ar.length; i++) {
@@ -2599,7 +2555,6 @@ export class WorkareaComponent
       const diagForm2 = <FormArray>(
         diagForm.controls['provisionalDiagnosisList']
       );
-      console.log('diagForm2', diagForm2);
 
       const diagForm3 = <FormGroup>diagForm2.controls[0];
       if (diagForm3.controls['viewProvisionalDiagnosisProvided'].errors) {
@@ -2729,7 +2684,6 @@ export class WorkareaComponent
       let patientQuickConsultFormValue = JSON.parse(
         JSON.stringify(patientQuickConsultForm.value),
       );
-      console.log(patientQuickConsultFormValue, 'formValue');
       const chiefComplaintList =
         patientQuickConsultFormValue.chiefComplaintList;
       chiefComplaintList.forEach((element: any) => {
@@ -3149,7 +3103,6 @@ export class WorkareaComponent
           investigationForm,
           temp,
         );
-      console.log('testsPrescribed', testsPrescribed, this.testsPrescribed);
       this.doctorService
         .postDoctorCovidDetails(
           this.patientMedicalForm,
@@ -3348,11 +3301,6 @@ export class WorkareaComponent
   }
   /* JA354063 - Link care context if tests are not prescribed by the doctor or if the tm is not scheduled from doctor*/
   linkCareContextBasedOnTestsPrescribed() {
-    console.log(
-      'tests prescribed',
-      this.testsPrescribed.laboratoryList.length,
-      this.schedulerData,
-    );
     if (
       (this.testsPrescribed !== undefined &&
         this.testsPrescribed !== null &&
@@ -3384,7 +3332,6 @@ export class WorkareaComponent
           this.fetchHealthIDDetailsOnConfirmation();
         } else if (!res) {
           this.basedOnRoleNavigateToWorklist();
-          console.log();
         }
       });
   }
@@ -3404,7 +3351,6 @@ export class WorkareaComponent
             },
           });
           dialog.afterClosed().subscribe((result) => {
-            console.log(result);
             this.basedOnRoleNavigateToWorklist();
           });
         } else {
@@ -3563,7 +3509,6 @@ export class WorkareaComponent
         }
       }
     }
-    console.log('req', required);
     if (required.length) {
       this.confirmationService.notify(
         this.current_language_set.alerts.info.mandatoryFields,
@@ -3603,7 +3548,6 @@ export class WorkareaComponent
           if (beneficiary) {
             this.beneficiary = beneficiary;
             this.beneficiaryAge = beneficiary.ageVal;
-            console.log('beneficiary', beneficiary);
           }
         },
       );
@@ -3617,7 +3561,6 @@ export class WorkareaComponent
         (visitDetails) => {
           if (visitDetails) {
             this.visitCategoryList = visitDetails.visitCategories;
-            console.log('Visit Details Master Data', visitDetails);
 
             if (this.visitCategory) {
               this.getNurseMasterData(this.visitCategory);
@@ -3914,7 +3857,6 @@ export class WorkareaComponent
   }
 
   canDeactivate(): Observable<boolean> {
-    console.log('deactivate called');
     if (
       (sessionStorage.length > 0 && this.patientMedicalForm.dirty) ||
       this.enableUpdateButtonInVitals
@@ -3945,7 +3887,6 @@ export class WorkareaComponent
     );
     mdDialogRef.afterClosed().subscribe((result: any) => {
       if (result) {
-        console.log('result', result);
         if (result.clear) {
           this.schedulerFormData = null;
           this.schedulerData = null;
@@ -3962,14 +3903,11 @@ export class WorkareaComponent
           this.schedulerData = this.schedulerFormData.tmSlot;
           this.schedulerButton = 'View ' + this.serviceType + ' Schedule';
         }
-      } else {
-        console.log('result', result);
       }
     });
   }
 
   startTC() {
-    console.log('startTC');
     this.doctorService.invokeSwymedCallSpecialist().subscribe(
       (res: any) => {
         if (res.statusCode === 200 && res.data) {
@@ -3989,9 +3927,7 @@ export class WorkareaComponent
       benRegID: this.sessionstorage.getItem('beneficiaryRegID'),
       visitCode: this.sessionstorage.getItem('visitCode'),
     };
-    this.doctorService.updateTCStartTime(tCStartTimeObj).subscribe((res) => {
-      console.log(res);
-    });
+    this.doctorService.updateTCStartTime(tCStartTimeObj).subscribe((res) => {});
   }
   provideLogin() {
     this.confirmationService

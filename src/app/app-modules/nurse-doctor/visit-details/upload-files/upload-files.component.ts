@@ -121,7 +121,6 @@ export class UploadFilesComponent implements OnInit, DoCheck, OnChanges {
           );
         } else {
           if (this.fileList[0].size / 1000 / 1000 > this.maxFileSize) {
-            console.log('File Size' + this.fileList[0].size / 1000 / 1000);
             this.confirmationService.alert(
               this.currentLanguageSet.fileSizeShouldNotExceed +
                 ' ' +
@@ -145,8 +144,6 @@ export class UploadFilesComponent implements OnInit, DoCheck, OnChanges {
   }
 
   onLoadFileCallback = (event: any) => {
-    console.log(event, 'myReaderevent');
-
     const fileContent = event.currentTarget.result;
     this.assignFileObject(fileContent);
   };
@@ -155,7 +152,6 @@ export class UploadFilesComponent implements OnInit, DoCheck, OnChanges {
    */
   checkExtension(file: any) {
     let count = 0;
-    console.log('FILE DETAILS', file);
     if (file) {
       const array_after_split = file.name.split('.');
       if (array_after_split.length === 2) {
@@ -199,7 +195,6 @@ export class UploadFilesComponent implements OnInit, DoCheck, OnChanges {
     };
     this.fileObj.push(kmFileManager);
     this.nurseService.fileData = this.fileObj;
-    console.log('kmFileManager', this.fileObj);
   }
   /*
    *  Remove file
@@ -210,7 +205,6 @@ export class UploadFilesComponent implements OnInit, DoCheck, OnChanges {
     if (index >= 0) {
       this.fileObj.splice(index, 1);
     }
-    console.log(this.fileObj);
     this.nurseService.fileData = null;
   }
 
@@ -245,7 +239,6 @@ export class UploadFilesComponent implements OnInit, DoCheck, OnChanges {
         this.confirmationService.alert(err.errorMessage, 'err');
       },
     );
-    console.log('fileIDs', this.fileIDs);
     this.patientFileUploadDetailsForm.patchValue({
       fileIDs: this.fileIDs,
     });
@@ -270,7 +263,6 @@ export class UploadFilesComponent implements OnInit, DoCheck, OnChanges {
               return false;
             }
           });
-          console.log('result', result);
           if (result && result.length > 0) {
             this.saveUploadDetails(result);
           } else {
@@ -297,7 +289,6 @@ export class UploadFilesComponent implements OnInit, DoCheck, OnChanges {
   }
 
   viewNurseSelectedFiles() {
-    console.log('this.doc', this.doctorService.fileIDs);
     const file_Ids = this.doctorService.fileIDs;
     const ViewTestReport = this.dialog.open(
       ViewRadiologyUploadedFilesComponent,
@@ -328,7 +319,6 @@ export class UploadFilesComponent implements OnInit, DoCheck, OnChanges {
   }
 
   triggerLog(event: any) {
-    console.log(event.clientX);
     if (event.clientX !== 0) {
       const x: any = document.getElementById('fileUpload');
       x?.click();

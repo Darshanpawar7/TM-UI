@@ -52,12 +52,6 @@ describe('SpinnerComponent', () => {
     expect(component.visible).toBeFalse();
   });
 
-  it('logs the role on changes', () => {
-    component.role = 'nurse';
-    component.ngOnChanges();
-    expect(console.log).toHaveBeenCalledWith('I am groot', 'nurse');
-  });
-
   it('stops listening on destroy', () => {
     fixture.destroy();
     spinner.show();

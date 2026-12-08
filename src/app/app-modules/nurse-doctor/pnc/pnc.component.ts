@@ -222,7 +222,6 @@ export class PncComponent implements OnInit, DoCheck, OnChanges, OnDestroy {
       this.beneficiaryDetailsService.beneficiaryDetails$.subscribe(
         (beneficiaryDetails) => {
           if (beneficiaryDetails) {
-            console.log('beneficiaryDetails', beneficiaryDetails.ageVal);
             this.beneficiaryAge = beneficiaryDetails.ageVal;
             if (!this.mode) this.checkDate();
           }
@@ -234,7 +233,6 @@ export class PncComponent implements OnInit, DoCheck, OnChanges, OnDestroy {
     this.today = new Date();
     this.dob = new Date();
     this.dob.setFullYear(this.today.getFullYear() - this.beneficiaryAge);
-    console.log('this.dob', this.dob, 'this.today', this.today);
   }
 
   checkWeight() {
@@ -260,8 +258,6 @@ export class PncComponent implements OnInit, DoCheck, OnChanges, OnDestroy {
     ) {
       const tempDeliveryTypes = this.masterData.deliveryTypes.filter(
         (item: any) => {
-          console.log('item', item);
-
           return (
             item.deliveryType !== 'Assisted Delivery' &&
             item.deliveryType !== 'Cesarean Section (LSCS)'
@@ -285,11 +281,6 @@ export class PncComponent implements OnInit, DoCheck, OnChanges, OnDestroy {
     this.nurseMasterDataSubscription =
       this.masterdataService.nurseMasterData$.subscribe((masterData) => {
         if (masterData && masterData.deliveryTypes) {
-          console.log(
-            'masterData?.deliveryComplicationTypes',
-            masterData.deliveryComplicationTypes,
-          );
-
           this.masterData = masterData;
           this.selectDeliveryTypes = this.masterData.deliveryTypes;
 

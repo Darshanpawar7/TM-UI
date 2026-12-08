@@ -203,7 +203,6 @@ export class NcdScreeningComponent
   }
 
   filterNCDScreeningReasons(reasons: any) {
-    console.log(reasons);
     const filteredReasons: any = [];
     reasons.forEach((element: any) => {
       if (this.age < 30 && element.ncdScreeningReasonID === 1) {
@@ -628,7 +627,6 @@ export class NcdScreeningComponent
   }
 
   checkSystolicGreater1(systolic1: any, diastolic1: any) {
-    console.log(systolic1, diastolic1);
     if (systolic1 && diastolic1) {
       if (parseInt(systolic1) <= parseInt(diastolic1)) {
         this.confirmationService.alert(
@@ -643,7 +641,6 @@ export class NcdScreeningComponent
   }
 
   checkSystolicGreater2(systolic2: any, diastolic2: any) {
-    console.log(systolic2, diastolic2);
     if (systolic2 && diastolic2) {
       if (parseInt(systolic2) <= parseInt(diastolic2)) {
         this.confirmationService.alert(
@@ -658,7 +655,6 @@ export class NcdScreeningComponent
   }
 
   checkSystolicGreater3(systolic3: any, diastolic3: any) {
-    console.log(systolic3, diastolic3);
     if (systolic3 && diastolic3) {
       if (parseInt(systolic3) <= parseInt(diastolic3)) {
         this.confirmationService.alert(
@@ -673,7 +669,6 @@ export class NcdScreeningComponent
   }
 
   checkDiastolicLesser1(systolic1: any, diastolic1: any) {
-    console.log(systolic1, diastolic1);
     if (systolic1 && diastolic1) {
       if (parseInt(systolic1) <= parseInt(diastolic1)) {
         this.confirmationService.alert(
@@ -688,7 +683,6 @@ export class NcdScreeningComponent
   }
 
   checkDiastolicLesser2(systolic2: any, diastolic2: any) {
-    console.log(systolic2, diastolic2);
     if (systolic2 && diastolic2) {
       if (parseInt(systolic2) <= parseInt(diastolic2)) {
         this.confirmationService.alert(
@@ -703,7 +697,6 @@ export class NcdScreeningComponent
   }
 
   checkDiastolicLesser3(systolic3: any, diastolic3: any) {
-    console.log(systolic3, diastolic3);
     if (systolic3 && diastolic3) {
       if (parseInt(systolic3) <= parseInt(diastolic3)) {
         this.confirmationService.alert(
@@ -799,7 +792,6 @@ export class NcdScreeningComponent
       data: { startAPI: this.startWeightTest },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('he;;p', result, result['result']);
       if (result !== null) {
         this.NCDScreeningForm.patchValue({
           weight_Kg: result['result'],
@@ -816,7 +808,6 @@ export class NcdScreeningComponent
       data: { startAPI: this.startBloodGlucose },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('blood_glucose', result['sys'], result['dia']);
       if (result !== null) {
         this.NCDScreeningForm.patchValue({
           bloodGlucose_Fasting: result['result'],
@@ -832,7 +823,6 @@ export class NcdScreeningComponent
       data: { startAPI: this.startBloodGlucose },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('blood_glucose', result['sys'], result['dia']);
       if (result !== null) {
         this.NCDScreeningForm.patchValue({
           bloodGlucose_Random: result['result'],
@@ -848,7 +838,6 @@ export class NcdScreeningComponent
       data: { startAPI: this.startBloodGlucose },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('blood_glucose', result['sys'], result['dia']);
       if (result !== null) {
         this.NCDScreeningForm.patchValue({
           bloodGlucose_2hr_PP: result['result'],
@@ -864,7 +853,6 @@ export class NcdScreeningComponent
       data: { startAPI: this.startBloodGlucose },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('blood_glucose', result['sys'], result['dia']);
       if (result !== null) {
         this.NCDScreeningForm.patchValue({
           bloodGlucose_NotSpecified: result['result'],
@@ -880,7 +868,6 @@ export class NcdScreeningComponent
       data: { startAPI: this.startBPTest },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('blood_pressure', result['sys'], result['dia']);
       if (result !== null) {
         this.NCDScreeningForm.patchValue({
           systolicBP_1stReading: result['sys'],
@@ -897,7 +884,6 @@ export class NcdScreeningComponent
       data: { startAPI: this.startBPTest },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('blood_pressure', result['sys'], result['dia']);
       if (result !== null) {
         this.NCDScreeningForm.patchValue({
           systolicBP_2ndReading: result['sys'],
@@ -914,7 +900,6 @@ export class NcdScreeningComponent
       data: { startAPI: this.startBPTest },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('blood_pressure', result['sys'], result['dia']);
       if (result !== null) {
         this.NCDScreeningForm.patchValue({
           systolicBP_3rdReading: result['sys'],

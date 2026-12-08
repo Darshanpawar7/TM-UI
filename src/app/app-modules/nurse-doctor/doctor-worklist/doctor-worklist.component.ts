@@ -135,11 +135,9 @@ export class DoctorWorklistComponent implements OnInit, OnDestroy, DoCheck {
   }
 
   pageChanged(event: any): void {
-    console.log('called', event);
     const startItem = (event.page - 1) * event.itemsPerPage;
     const endItem = event.page * event.itemsPerPage;
     this.pagedList = this.filteredBeneficiaryList.slice(startItem, endItem);
-    console.log('list', this.pagedList);
   }
 
   loadWorklist() {
@@ -148,7 +146,6 @@ export class DoctorWorklistComponent implements OnInit, OnDestroy, DoCheck {
     this.doctorService.getDoctorWorklist().subscribe(
       (data: any) => {
         if (data && data.statusCode === 200 && data.data) {
-          console.log('doctor worklist', JSON.stringify(data.data, null, 4));
           this.beneficiaryMetaData = data.data;
           data.data.map((item: any) => {
             const temp = this.getVisitStatus(item);
@@ -200,7 +197,6 @@ export class DoctorWorklistComponent implements OnInit, OnDestroy, DoCheck {
       this.dataSource.data = [];
       this.dataSource.paginator = this.paginator;
       this.beneficiaryList.forEach((item: any) => {
-        console.log('item', JSON.stringify(item, null, 4));
         for (const key in item) {
           if (
             key === 'beneficiaryID' ||
@@ -247,7 +243,6 @@ export class DoctorWorklistComponent implements OnInit, OnDestroy, DoCheck {
   }
 
   loadDoctorExaminationPage(beneficiary: any) {
-    console.log('beneficiary', JSON.stringify(beneficiary, null, 4));
     this.sessionstorage.setItem('visitCode', beneficiary.visitCode);
     if (beneficiary.statusCode === 1) {
       this.routeToWorkArea(beneficiary);
@@ -332,7 +327,6 @@ export class DoctorWorklistComponent implements OnInit, OnDestroy, DoCheck {
                 const diseases = res.data.suspectedNCDDiseases.split(',');
                 if (diseases.length > 0) {
                   diseases.forEach((element: any) => {
-                    console.log(element.toLowerCase);
                     if (element.toLowerCase() === 'diabetes')
                       this.cbacData.push('Diabetes');
                     if (element.toLowerCase() === 'hypertension')
@@ -453,8 +447,6 @@ export class DoctorWorklistComponent implements OnInit, OnDestroy, DoCheck {
       message = this.currentLanguageSet.alerts.info.cancelStatus;
     }
 
-    console.log(benFlowID, '', evt, '', this.beneficiaryList);
-
     let filteredBenIndex = -1;
     this.confirmationService
       .confirm('info', message, 'YES', 'NO')
@@ -511,8 +503,6 @@ export class DoctorWorklistComponent implements OnInit, OnDestroy, DoCheck {
           // this.pagedList[index].benArrivedFlag = !evt.checked;
         }
       });
-
-    console.log(benFlowID, '', evt, '', this.beneficiaryList);
   }
 
   getVisitStatus(beneficiaryVisitDetials: any) {
@@ -633,7 +623,6 @@ export class DoctorWorklistComponent implements OnInit, OnDestroy, DoCheck {
       if (result) {
         this.scheduleTC(beneficiary, result.tmSlot);
       }
-      console.log(JSON.stringify(result, null, 4));
     });
   }
   scheduleTC(beneficiary: any, tcRequest: any) {
@@ -649,8 +638,6 @@ export class DoctorWorklistComponent implements OnInit, OnDestroy, DoCheck {
     };
     this.doctorService.scheduleTC(scedulerRequest).subscribe(
       (res: any) => {
-        console.log('res', res);
-
         if (res.statusCode === 200) {
           this.confirmationService.alert(
             this.currentLanguageSet.alerts.info.beneficiaryDetails,
@@ -667,8 +654,6 @@ export class DoctorWorklistComponent implements OnInit, OnDestroy, DoCheck {
     );
   }
   initiateTC(beneficiary: any) {
-    console.log('ben', beneficiary);
-
     if (beneficiary.benArrivedFlag) {
       this.doctorService
         .invokeSwymedCall(beneficiary.tCSpecialistUserID)
@@ -698,8 +683,6 @@ export class DoctorWorklistComponent implements OnInit, OnDestroy, DoCheck {
     };
     this.doctorService
       .updateTCStartTime(tCStartTimeObj)
-      .subscribe((res: any) => {
-        console.log(res);
-      });
+      .subscribe((res: any) => {});
   }
 }

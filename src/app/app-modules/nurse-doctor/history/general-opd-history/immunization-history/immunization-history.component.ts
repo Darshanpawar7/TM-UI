@@ -189,7 +189,6 @@ export class ImmunizationHistoryComponent
           (<FormArray>(
             this.immunizationHistoryForm.controls['immunizationList']
           )).patchValue(temp.immunizationList);
-          console.log('temp.immunizationList', temp.immunizationList);
 
           temp.immunizationList.forEach((immunizationData: any) => {
             let vaccineStatusCount = 0;

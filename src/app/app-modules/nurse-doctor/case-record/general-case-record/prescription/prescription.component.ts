@@ -240,8 +240,6 @@ export class PrescriptionComponent implements OnInit, OnDestroy, DoCheck {
   }
 
   filterMedicine(medicine: any) {
-    console.log('here');
-
     if (medicine) {
       this.subFilteredDrugMaster = this.filteredDrugMaster.filter(
         (drug: any) => {
@@ -274,7 +272,6 @@ export class PrescriptionComponent implements OnInit, OnDestroy, DoCheck {
 
   selectMedicineObject(event: any) {
     const option = event.option.value;
-    console.log('here', event);
     if (option) {
       if (this.checkNotIssued(option.itemID)) {
         this.currentPrescription['id'] = option.id;
@@ -402,7 +399,6 @@ export class PrescriptionComponent implements OnInit, OnDestroy, DoCheck {
         createdBy: this.createdBy,
       }),
     );
-    console.log(medicine.value, 'frrr');
   }
 
   setLimits(pageNo = 0) {
@@ -457,7 +453,6 @@ export class PrescriptionComponent implements OnInit, OnDestroy, DoCheck {
       });
   }
   patchPrescriptionDetails(prescription: any) {
-    console.log(prescription, 'herrrrrrr');
     const medicine: FormArray = <FormArray>(
       this.drugPrescriptionForm.controls['prescribedDrugs']
     );
@@ -517,13 +512,9 @@ export class PrescriptionComponent implements OnInit, OnDestroy, DoCheck {
                 this.current_language_set.mmuPrescriptionDetailsNotAvailable,
               );
             }
-          } else {
-            console.log('Error in fetching MMU Prescription details');
           }
         },
-        (err) => {
-          console.log(err.errorMessage);
-        },
+        (err) => {},
       );
     }
   }
@@ -566,7 +557,6 @@ export class PrescriptionComponent implements OnInit, OnDestroy, DoCheck {
         return drug;
       }
     });
-    console.log('PARTH*****' + itemMedicine[0]);
     this.setMedicineObject(itemMedicine[0]);
     this.currentPrescription.dose = prescribedDrugs.controls[i].value.dose;
     this.currentPrescription.frequency =

@@ -104,14 +104,11 @@ export class CovidDiagnosisComponent implements OnInit, OnChanges, DoCheck {
       .getCaseRecordAndReferDetails(beneficiaryRegID, visitID, visitCategory)
       .subscribe((res: any) => {
         if (res && res.statusCode === 200 && res.data && res.data.diagnosis) {
-          console.log('caserecord', res.data.diagnosis);
-
           this.patchDiagnosisDetails(res.data.diagnosis);
         }
       });
   }
   patchDiagnosisDetails(diagnosis: any) {
-    console.log('diagnosis', diagnosis.doctorDiagnonsis);
     this.generalDiagnosisForm.patchValue({
       doctorDiagnosis: diagnosis.doctorDiagnonsis,
     });

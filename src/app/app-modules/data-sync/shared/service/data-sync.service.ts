@@ -54,7 +54,6 @@ export class DataSyncService {
         this.sessionstorage.getItem('serviceLineDetails') ?? '{}',
       )?.vanID,
     };
-    console.log(req, 'reqobj');
 
     return this.http.post(environment.syncDataUploadUrl, req);
   }

@@ -208,10 +208,10 @@ describe('RegisterOtherDetailsComponent', () => {
       expect(registrar.getabhaDetail).toHaveBeenCalledWith(false);
     });
 
-    it('alerting only logs', () => {
+    it('alerting does not log', () => {
       const log = spyOn(console, 'log');
       component.alerting('c');
-      expect(log).toHaveBeenCalledWith('c', 'a');
+      expect(log).not.toHaveBeenCalled();
     });
 
     it('resetForm clears masters and reloads', () => {
@@ -226,12 +226,11 @@ describe('RegisterOtherDetailsComponent', () => {
 
 
 
-    it('checkIDPattern reads current id values', () => {
+    it('checkIDPattern does not log id values', () => {
       const log = spyOn(console, 'log');
       govArr().at(0).patchValue({ idValue: 'ABCDE', maxLength: 5 });
       component.checkIDPattern(0);
-      expect(log).toHaveBeenCalledWith('ok');
-      log.calls.reset();
+      expect(log).not.toHaveBeenCalled();
       govArr().at(0).patchValue({ idValue: 'AB', maxLength: 5 });
       component.checkIDPattern(0);
       expect(log).not.toHaveBeenCalledWith('ok');

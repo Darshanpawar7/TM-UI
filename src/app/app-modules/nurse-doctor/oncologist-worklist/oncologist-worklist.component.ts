@@ -96,18 +96,15 @@ export class OncologistWorklistComponent implements OnInit, DoCheck {
   }
 
   pageChanged(event: any): void {
-    console.log('called', event);
     const startItem = (event.page - 1) * event.itemsPerPage;
     const endItem = event.page * event.itemsPerPage;
     this.pagedList = this.filteredBeneficiaryList.slice(startItem, endItem);
-    console.log('list', this.pagedList);
   }
 
   loadWorklist() {
     this.doctorService.getOncologistWorklist().subscribe(
       (data: any) => {
         if (data.statusCode === 200 && data.data !== null) {
-          console.log('worklist', data.data);
           const benlist = this.loadDataToBenList(data.data);
           this.beneficiaryList = benlist;
           this.filteredBeneficiaryList = benlist;

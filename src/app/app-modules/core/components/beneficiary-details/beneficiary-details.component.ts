@@ -100,7 +100,6 @@ export class BeneficiaryDetailsComponent implements OnInit, DoCheck, OnDestroy {
 
   getHealthIDDetails() {
     this.route.params.subscribe((param) => {
-      console.log('benID', param);
       const data = {
         beneficiaryRegID: param['beneficiaryRegID'],
         beneficiaryID: null,
@@ -108,7 +107,6 @@ export class BeneficiaryDetailsComponent implements OnInit, DoCheck, OnDestroy {
       this.registrarService.getHealthIdDetails(data).subscribe(
         (healthIDDetails: any) => {
           if (healthIDDetails.statusCode200) {
-            console.log('healthID', healthIDDetails);
             if (
               healthIDDetails.data.BenHealthDetails !== undefined &&
               healthIDDetails.data.BenHealthDetails !== null

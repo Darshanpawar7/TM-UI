@@ -39,7 +39,6 @@ export class MmuRbsDetailsComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    console.log('input', this.input);
     this.httpServiceService.currentLangugae$.subscribe(
       (response) => (this.current_language_set = response),
     );

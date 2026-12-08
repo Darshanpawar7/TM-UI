@@ -84,13 +84,11 @@ export class BeneficiaryMctsCallHistoryComponent implements OnInit, DoCheck {
 
   callDetailsPagedList: any = [];
   callDetailsPageChanged(event: any): void {
-    console.log('called', event);
     const startItem = (event.page - 1) * event.itemsPerPage;
     const endItem = event.page * event.itemsPerPage;
     this.callDetailsPagedList = this.filteredCallDetails.slice(
       startItem,
       endItem,
     );
-    console.log('list', this.callDetailsPagedList);
   }
 }

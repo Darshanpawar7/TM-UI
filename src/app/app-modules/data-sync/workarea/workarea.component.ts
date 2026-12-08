@@ -78,7 +78,6 @@ export class WorkareaComponent
     this.dataSyncService.getDataSYNCGroup().subscribe((res: any) => {
       if (res.statusCode === 200) {
         this.syncTableGroupList = this.createSyncActivity(res.data);
-        console.log('syncTableGroupList', this.syncTableGroupList);
       }
     });
   }
@@ -92,8 +91,6 @@ export class WorkareaComponent
   }
 
   checkSelectedGroup(syncTableGroup: any) {
-    console.log(syncTableGroup, 'syncTableGroup');
-
     if (syncTableGroup.processed === 'N') {
       if (syncTableGroup.syncTableGroupID === 1) {
         this.syncUploadData(syncTableGroup);
@@ -143,17 +140,12 @@ export class WorkareaComponent
             .syncUploadData(syncTableGroup.syncTableGroupID)
             .subscribe(
               (res: any) => {
-                console.log(res);
                 if (res.statusCode === 200) {
                   const syncTableGroups = this.syncTableGroupList;
                   this.syncTableGroupList = [];
                   this.syncTableGroupList = this.modifySYNCEDGroup(
                     syncTableGroups,
                     syncTableGroup,
-                  );
-                  console.log(
-                    this.syncTableGroupList,
-                    'this.syncTableGroupList',
                   );
                   this.confirmationService.alert(res.data.response, 'success');
                 } else {
@@ -169,7 +161,6 @@ export class WorkareaComponent
   }
 
   modifySYNCEDGroup(syncTableGroups: any, syncTableGroup: any) {
-    console.log('syncTableGroup', syncTableGroup);
     syncTableGroups.forEach((element: any) => {
       if (element.syncTableGroupID === syncTableGroup.syncTableGroupID) {
         element.processed = 'D';

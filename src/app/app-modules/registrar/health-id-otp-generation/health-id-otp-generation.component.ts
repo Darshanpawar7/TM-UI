@@ -247,10 +247,8 @@ export class HealthIdOtpGenerationComponent implements OnInit, DoCheck {
   loadMasterDataObservable() {
     this.masterDataSubscription =
       this.registrarService.registrationMasterDetails$.subscribe((res) => {
-        console.log('Registrar master data', res);
         if (res !== null) {
           this.registrarMasterData = Object.assign({}, res);
-          console.log('master data', this.registrarMasterData);
         }
       });
   }
@@ -461,15 +459,12 @@ export class HealthIdOtpSuccessComponent implements OnInit, DoCheck {
     private registrarService: RegistrarService,
     private confirmationValService: ConfirmationService,
     // private rdservice: RddeviceService,
-  ) {
-    console.log('popupdata');
-  }
+  ) {}
   succdata: any = this.data.data;
   ngOnInit() {
     this.assignSelectedLanguage();
     this.fetchHealthIdsValue();
     this.healthIdCardBio = this.data.generateHealthIDCardBio;
-    console.log('popupdata', this.succdata);
 
     if (this.succdata.Auth) {
       if (
@@ -510,12 +505,8 @@ export class HealthIdOtpSuccessComponent implements OnInit, DoCheck {
         (healthIdResponse) => {
           this.fetchHealthIds = healthIdResponse;
         },
-        (err) => {
-          console.log(err);
-        },
-        () => {
-          console.log('completed');
-        },
+        (err) => {},
+        () => {},
       );
     fetchHealthIdSubscription.unsubscribe();
   }
@@ -533,9 +524,7 @@ export class HealthIdOtpSuccessComponent implements OnInit, DoCheck {
       },
     });
 
-    dialogRefValue.afterClosed().subscribe((result) => {
-      console.log('result', result);
-    });
+    dialogRefValue.afterClosed().subscribe((result) => {});
   }
 
   clearPIDData() {

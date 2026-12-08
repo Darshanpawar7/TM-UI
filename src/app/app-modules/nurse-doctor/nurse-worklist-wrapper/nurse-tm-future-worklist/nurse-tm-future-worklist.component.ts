@@ -237,7 +237,6 @@ export class NurseTmFutureWorklistComponent
       if (result) {
         this.scheduleTC(beneficiary, result.tmSlot);
       }
-      console.log(JSON.stringify(result, null, 4));
     });
   }
   scheduleTC(beneficiary: any, tcRequest: any) {
@@ -252,7 +251,6 @@ export class NurseTmFutureWorklistComponent
       tcRequest: tcRequest,
     };
 
-    console.log('scedulerRequest', scedulerRequest);
     this.doctorService.scheduleTC(scedulerRequest).subscribe(
       (res: any) => {
         if (res.statusCode === 200) {
@@ -284,7 +282,6 @@ export class NurseTmFutureWorklistComponent
       this.dataSource.data = [];
       this.dataSource.paginator = this.paginator;
       this.beneficiaryList.forEach((item: any) => {
-        console.log('item', JSON.stringify(item, null, 4));
         for (const key in item) {
           if (
             key === 'beneficiaryID' ||

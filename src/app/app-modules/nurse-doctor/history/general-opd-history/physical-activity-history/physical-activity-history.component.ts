@@ -86,7 +86,6 @@ export class PhysicalActivityHistoryComponent implements OnInit, DoCheck {
           this.nurseMasterDataSubscription.unsubscribe();
           this.masterData = masterData;
           this.physicalActivityQuestions = this.masterData.physicalActivity;
-          console.log('masterData', this.masterData);
 
           if (String(this.mode) === 'view') {
             const visitID = this.sessionstorage.getItem('visitID');
@@ -150,16 +149,12 @@ export class PhysicalActivityHistoryComponent implements OnInit, DoCheck {
     }
   }
   calculateIDRSScore(event: any, formGrpup: any) {
-    console.log('event', event);
-    console.log('form', formGrpup);
-
     const selectedQuestion = this.physicalActivityQuestions.filter(
       (item: any) => {
         return item.activityType === event.value;
       },
     );
 
-    console.log('questionId', selectedQuestion);
     const questionID = selectedQuestion[0].pAID;
     const IDRSScoreForPhysicalActivity = selectedQuestion[0].score;
     this.physicalActivityHistory.patchValue({ pAID: questionID });
@@ -216,7 +211,6 @@ export class PhysicalActivityHistoryComponent implements OnInit, DoCheck {
     this.beneficiaryDetailSubscription =
       this.beneficiaryDetailsService.beneficiaryDetails$.subscribe(
         (beneficiary) => {
-          console.log('idrs', beneficiary);
           if (beneficiary) {
             if (beneficiary.ageVal) {
               this.age = beneficiary.ageVal;

@@ -244,7 +244,6 @@ export class FamilyHistoryNcdscreeningComponent
             return value.diseaseType.diseaseType === item.diseaseType;
           } else return false;
         });
-        console.log('test', arr);
 
         if (item.diseaseType === 'None' && temp.length > 0) return false;
         else if (arr.length === 0) return true;
@@ -294,7 +293,6 @@ export class FamilyHistoryNcdscreeningComponent
       this.removeFamilyDiseaseExecptNone();
     }
 
-    console.log('diseaseForm', familyDiseaseForm);
     this.diabetesPresent = false;
     tempArray.forEach((element: any) => {
       if (
@@ -537,7 +535,6 @@ export class FamilyHistoryNcdscreeningComponent
   filterFamilyMembers(familyMembers: any, familyGroup: any) {
     this.familyMembersArray = familyMembers.value;
     const familyDiseaseType = familyGroup.value.diseaseType.diseaseType;
-    console.log('there', familyGroup);
 
     let singleParent = false;
     let bothParent = false;
@@ -545,7 +542,6 @@ export class FamilyHistoryNcdscreeningComponent
     if (familyDiseaseType && familyDiseaseType === 'Diabetes Mellitus') {
       if (this.familyMembersArray.length > 0) {
         this.familyMembersArray.forEach((element: any) => {
-          console.log(element);
           if (element === 'Father') {
             if (singleParent) {
               bothParent = true;
@@ -561,9 +557,6 @@ export class FamilyHistoryNcdscreeningComponent
         });
       }
 
-      console.log('singleParent', singleParent);
-      console.log('bothParent', bothParent);
-
       if (singleParent) {
         IDRSScoreForFamilyMembes = 10;
       }
@@ -572,7 +565,6 @@ export class FamilyHistoryNcdscreeningComponent
         IDRSScoreForFamilyMembes = 20;
       }
 
-      console.log('score', IDRSScoreForFamilyMembes);
       this.sessionstorage.setItem(
         'IdRSScoreFamilyHistory',
         IDRSScoreForFamilyMembes.toString(),
@@ -582,8 +574,6 @@ export class FamilyHistoryNcdscreeningComponent
 
       this.idrsscore.setIDRSScoreFlag();
     }
-
-    console.log('family', familyMembers);
   }
 
   patchFamilyMembersIDRSScore(familyMembers: any) {
@@ -594,7 +584,6 @@ export class FamilyHistoryNcdscreeningComponent
 
     if (this.familyMembersArray.length > 0) {
       this.familyMembersArray.forEach((element: any) => {
-        console.log(element);
         if (element === 'Father') {
           if (singleParent) {
             bothParent = true;
@@ -618,13 +607,11 @@ export class FamilyHistoryNcdscreeningComponent
     }
 
     this.idrsscore.setIDRSFamilyScore(IDRSScoreForFamilyMembes);
-    console.log('family', familyMembers);
   }
   getBeneficiaryDetails() {
     this.beneficiaryDetailSubscription =
       this.beneficiaryDetailsService.beneficiaryDetails$.subscribe(
         (beneficiary) => {
-          console.log('idrs', beneficiary);
           if (beneficiary) {
             if (beneficiary.ageVal) {
               this.age = beneficiary.ageVal;

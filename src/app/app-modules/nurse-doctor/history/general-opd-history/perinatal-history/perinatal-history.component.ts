@@ -180,8 +180,6 @@ export class PerinatalHistoryComponent implements OnInit, DoCheck, OnDestroy {
     ) {
       const tempDeliveryTypes = this.masterData.deliveryTypes.filter(
         (item: any) => {
-          console.log('item', item);
-
           return (
             item.deliveryType !== 'Assisted Delivery' &&
             item.deliveryType !== 'Cesarean Section (LSCS)'
@@ -207,7 +205,6 @@ export class PerinatalHistoryComponent implements OnInit, DoCheck, OnDestroy {
 
   getPreviousPerinatalHistory() {
     const benRegID = this.sessionstorage.getItem('beneficiaryRegID');
-    console.log('here checkig', this.visitType);
 
     this.nurseService
       .getPreviousPerinatalHistory(benRegID, this.visitType)

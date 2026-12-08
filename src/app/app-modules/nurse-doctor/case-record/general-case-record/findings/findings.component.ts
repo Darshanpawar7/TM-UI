@@ -255,7 +255,6 @@ export class FindingsComponent implements OnInit, OnDestroy, DoCheck {
       });
   }
   getSCTid(event: any, index: any) {
-    console.log('called', index, event);
     this.masterdataService.getSnomedCTRecord(event.chiefComplaint).subscribe(
       (res: any) => {
         if (res && res.statusCode === 200) {
@@ -267,7 +266,6 @@ export class FindingsComponent implements OnInit, OnDestroy, DoCheck {
   }
 
   loadConceptID(data: any, index: any) {
-    console.log(this.generalFindingsForm.value, data);
     const id = <FormArray>this.generalFindingsForm.controls['complaints'];
     id.at(index).patchValue({
       conceptID: data.conceptID,

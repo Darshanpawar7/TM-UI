@@ -91,7 +91,6 @@ export class RdservicebioComponent implements OnInit {
 
   captureData() {
     this.captureres = this.rddeviceService.captureAvdm();
-    console.log(this.captureres, 'CAPTURE DATA');
     if (this.captureres !== null) {
       this.confirmationService
         .confirmHealthId('success', 'Fingerprint captured successfully')

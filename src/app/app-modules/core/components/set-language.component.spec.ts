@@ -22,13 +22,11 @@ describe('SetLanguageComponent', () => {
     expect(comp.currentLanguageObject).toEqual({ v: 1 });
   });
 
-  it('should log and keep undefined on stream error', () => {
-    spyOn(console, 'log');
+  it('should keep undefined on stream error', () => {
     const comp = new SetLanguageComponent({
       currentLangugae$: new Observable((s) => s.error('boom')),
     } as any);
     comp.setLanguage();
     expect(comp.currentLanguageObject).toBeUndefined();
-    expect(console.log).toHaveBeenCalledWith('boom');
   });
 });

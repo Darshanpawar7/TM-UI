@@ -77,14 +77,12 @@ export class PreviousSignificiantFindingsComponent
   }
 
   pageChanged(event: any): void {
-    console.log('called', event);
     const startItem = (event.page - 1) * event.itemsPerPage;
     const endItem = event.page * event.itemsPerPage;
     this.pagedList = this.filteredPreviousSignificiantFindingsList.slice(
       startItem,
       endItem,
     );
-    console.log('list', this.pagedList);
   }
 
   previousSignificiantFindingsList: any = [];
@@ -95,7 +93,6 @@ export class PreviousSignificiantFindingsComponent
     this.previousSignificantFindingsSubs = this.doctorService
       .getPreviousSignificiantFindings({ beneficiaryRegID: benRegID })
       .subscribe((data: any) => {
-        console.log('previousSignificantFindingsSubs', data);
         if (data.statusCode === 200) {
           if (
             data.data !== null &&

@@ -106,7 +106,6 @@ export class GenerateAbhaComponent implements OnInit {
       },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('resultGoldy', result);
       if (result) {
         (<FormGroup>(
           this.abhaGenerateForm.controls['otherDetailsForm']
@@ -158,6 +157,5 @@ export class authMethodComponent implements OnInit {
     this.modeofAuthMethod =
       this.abhaAuthMethodForm.controls['modeofAuthMethod'].value;
     this.dialogRef.close(this.modeofAuthMethod);
-    console.log('AUTH METHOD', this.modeofAuthMethod);
   }
 }

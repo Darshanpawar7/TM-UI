@@ -211,7 +211,6 @@ export class GeneralPatientVitalsComponent
 
   ngOnChanges() {
     const visitCategory1 = this.sessionstorage.getItem('visitCategory');
-    console.log('page54' + visitCategory1);
     if (
       this.visitCategory === 'ANC' ||
       this.visitCategory === 'General OPD (QC)'
@@ -256,7 +255,6 @@ export class GeneralPatientVitalsComponent
 
   previousAnthropometryDataSubscription: any;
   getPreviousVisitAnthropometry() {
-    console.log('getPreviousVisitAnthropometry');
     this.previousAnthropometryDataSubscription = this.doctorService
       .getPreviousVisitAnthropometry({
         benRegID: this.sessionstorage.getItem('beneficiaryRegID'),
@@ -911,7 +909,6 @@ export class GeneralPatientVitalsComponent
       data: { startAPI: this.startWeightTest },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('he;;p', result, result['result']);
       if (result !== null) {
         this.patientVitalsForm.patchValue({
           weight_Kg: result['result'],
@@ -995,7 +992,6 @@ export class GeneralPatientVitalsComponent
       data: { startAPI: this.startTempTest },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('temperature', result, result['temperature']);
       if (result !== null) {
         this.patientVitalsForm.patchValue({
           temperature: result['temperature'],
@@ -1013,7 +1009,6 @@ export class GeneralPatientVitalsComponent
       data: { startAPI: this.startPulseTest },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('pulse_oxymetery', result, result['pulseRate']);
       if (result !== null) {
         this.patientVitalsForm.patchValue({
           pulseRate: result['pulseRate'],
@@ -1047,7 +1042,6 @@ export class GeneralPatientVitalsComponent
       data: { startAPI: this.startBPTest },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('blood_pressure', result['sys'], result['dia']);
       if (result !== null) {
         this.patientVitalsForm.patchValue({
           systolicBP_1stReading: result['sys'],
@@ -1065,7 +1059,6 @@ export class GeneralPatientVitalsComponent
       data: { startAPI: this.startBloodGlucose },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('blood_pressure', result['sys'], result['dia']);
       if (result !== null) {
         this.patientVitalsForm.patchValue({
           bloodGlucose_Fasting: result['result'],
@@ -1082,7 +1075,6 @@ export class GeneralPatientVitalsComponent
       data: { startAPI: this.startBloodGlucose },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('blood_pressure', result['sys'], result['dia']);
       if (result !== null) {
         this.patientVitalsForm.patchValue({
           bloodGlucose_Random: result['result'],
@@ -1099,7 +1091,6 @@ export class GeneralPatientVitalsComponent
       data: { startAPI: this.startBloodGlucose },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('blood_pressure', result['sys'], result['dia']);
       if (result !== null) {
         this.patientVitalsForm.patchValue({
           bloodGlucose_2hr_PP: result['result'],
@@ -1256,7 +1247,6 @@ export class GeneralPatientVitalsComponent
     const formData = new FormData();
     formData.append('file', file);
     formData.append('request', JSON.stringify(reqObj));
-    console.log('reqObjFile', formData.get('file'));
     this.audioRecordingService.getResultStatus(formData).subscribe(
       (res: any) => {
         if (res.statusCode === 200 && res.data !== null) {
@@ -1267,7 +1257,6 @@ export class GeneralPatientVitalsComponent
           this.nurseService.setEnableLAssessment(false);
           this.enableResult = true;
           this.nurseService.isAssessmentDone = true;
-          console.log('Cough Result Data', res.data);
         } else {
           this.confirmationService.alert(res.errorMessage, 'error');
         }
@@ -1276,7 +1265,6 @@ export class GeneralPatientVitalsComponent
         this.confirmationService.alert(err, 'error');
       },
     );
-    console.log('reqObj', reqObj);
   }
 
   getAssessmentID() {

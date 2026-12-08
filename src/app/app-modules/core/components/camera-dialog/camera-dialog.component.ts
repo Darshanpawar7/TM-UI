@@ -111,13 +111,9 @@ export class CameraDialogComponent implements OnInit, DoCheck, AfterViewInit {
     };
   }
 
-  onSuccess(stream: any) {
-    console.log('capturing video stream');
-  }
+  onSuccess(stream: any) {}
 
-  onError(err: any) {
-    console.log(err);
-  }
+  onError(err: any) {}
 
   ngOnInit() {
     this.assignSelectedLanguage();
@@ -133,7 +129,6 @@ export class CameraDialogComponent implements OnInit, DoCheck, AfterViewInit {
       this.sysImage = webcamImage?.imageAsDataUrl;
       this.captured = true;
       this.status = this.current_language_set.capture;
-      console.info('got webcam image', this.sysImage);
     } else {
       this.captured = false;
       this.status = this.current_language_set.capture;
@@ -174,7 +169,6 @@ export class CameraDialogComponent implements OnInit, DoCheck, AfterViewInit {
 
   public getSnapshot(): void {
     this.trigger.next();
-    console.info('image type with base64 ', this.webcamImage);
   }
 
   public get triggerObservable(): Observable<void> {

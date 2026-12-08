@@ -134,7 +134,6 @@ export class RegisterOtherDetailsComponent
     const id = <FormArray>this.otherDetailsForm.controls['govID'];
     const govIdValue = this.govIDMaster[0].govIdEntityMaster;
     let aadharId: any;
-    console.log(govIdValue);
     if (govIdValue !== undefined && govIdValue !== null) {
       for (let i = 0; i < govIdValue.length; i++) {
         if (govIdValue[i].identityType === 'Aadhar') {
@@ -170,9 +169,7 @@ export class RegisterOtherDetailsComponent
     this.registrarService.aadharNumberNew = null;
     this.registrarService.getabhaDetail(false);
   }
-  alerting(control: any) {
-    console.log(control, 'a');
-  }
+  alerting(control: any) {}
 
   setErrorMessageForID() {
     this.patterns = [
@@ -241,13 +238,7 @@ export class RegisterOtherDetailsComponent
     this.loadMasterDataObservable();
   }
 
-  checkIDPattern(index: any) {
-    const values = this.otherDetailsForm.value.govID[index];
-    const id = (<FormArray>this.otherDetailsForm.controls['govID']).at(index);
-    if (values.idValue.length === values.maxLength) {
-      console.log('ok');
-    }
-  }
+  checkIDPattern(index: any) {}
   /**
    *
    * Load Basic Master Data Observable
@@ -325,7 +316,6 @@ export class RegisterOtherDetailsComponent
           identityData.push(element);
         }
       });
-      console.log(identityData, 'identityData');
       const govIDs: any = [];
       const otherGovIDs: any = [];
       identityData.forEach((item: any) => {
@@ -338,7 +328,6 @@ export class RegisterOtherDetailsComponent
           otherGovIDs.push(item);
         }
       });
-      console.log(govIDs, otherGovIDs, 'gov n others  ');
       this.loadGovIDs(Object.assign([], govIDs));
       this.loadOtherGovIDs(Object.assign([], otherGovIDs));
       this.workAround();
@@ -393,19 +382,12 @@ export class RegisterOtherDetailsComponent
     reversedidOtherToRemove.forEach((elementB: any) => {
       if (elementB) otherId.removeAt(elementB);
     });
-
-    console.log(idValue, otherIdValue, 'laoji');
   }
 
   loadGovIDs(govtids: any) {
-    console.log(govtids, 'here');
     const id = <FormArray>this.otherDetailsForm.controls['govID'];
-    console.log(id, 'formGovID');
     govtids.forEach((val: any, i: any) => {
-      console.log(i, 'is i');
-      console.log('data', val, 'clear', val.govIdentityTypeID);
       const formGroupIndexed = <FormGroup>id.at(i);
-      console.log(formGroupIndexed, 'formgroupIndexed');
       this.filtergovIDs(val.govtIdentityTypeID, i);
       formGroupIndexed.patchValue({
         type: val.govtIdentityTypeID,
@@ -416,9 +398,6 @@ export class RegisterOtherDetailsComponent
         createdBy: val.createdBy,
       });
       this.addID(1, i);
-      console.log(formGroupIndexed.value, 'formGroupValue');
-      console.log(val, 'value to be added', i, 'and index');
-      console.log(id, 'formGovID again');
     });
   }
 
@@ -433,14 +412,9 @@ export class RegisterOtherDetailsComponent
     return allowedText;
   }
   loadOtherGovIDs(otherGovtIDs: any) {
-    console.log(otherGovtIDs, 'here');
     const id = <FormArray>this.otherDetailsForm.controls['otherGovID'];
-    console.log(id, 'formGovID');
     otherGovtIDs.forEach((val: any, i: any) => {
-      console.log(i, 'is i');
-      console.log('data', val, 'clear', val.govIdentityTypeID);
       const formGroupIndexed = <FormGroup>id.at(i);
-      console.log(formGroupIndexed, 'formgroupIndexed');
       this.filterOtherGovIDs(val.govtIdentityTypeID, i);
       formGroupIndexed.patchValue({
         type: val.govtIdentityTypeID,
@@ -450,9 +424,6 @@ export class RegisterOtherDetailsComponent
         createdBy: val.createdBy,
       });
       this.addID(0, i);
-      console.log(formGroupIndexed.value, 'formGroupValue');
-      console.log(val, 'value to be added', i, 'and index');
-      console.log(id, 'formGovID again');
     });
   }
 
@@ -501,7 +472,6 @@ export class RegisterOtherDetailsComponent
     } else {
       const id = <FormArray>this.otherDetailsForm.controls['govID'];
       const formGroupIndexed = <FormGroup>id.at(index);
-      console.log(formGroupIndexed, 'formgroupIndexed');
       formGroupIndexed.controls['idValue'].reset();
 
       const toBePushed = this.masterData.govIdEntityMaster.filter(
@@ -604,7 +574,6 @@ export class RegisterOtherDetailsComponent
     } else {
       const id = <FormArray>this.otherDetailsForm.controls['otherGovID'];
       const formGroupIndexed = <FormGroup>id.at(index);
-      console.log(formGroupIndexed, 'formgroupIndexed');
       formGroupIndexed.patchValue({
         idValue: null,
       });
@@ -815,7 +784,6 @@ export class RegisterOtherDetailsComponent
   }
 
   checkPattern(index: any, id: any) {
-    console.log(index, id, 'knocker');
     if (id.idValue) {
       if (
         !id.pattern.test(id.idValue) ||
@@ -825,7 +793,6 @@ export class RegisterOtherDetailsComponent
         this.confirmationService.alert(id.error);
         const ids = <FormArray>this.otherDetailsForm.controls['govID'];
         const formGroupIndexed = <FormGroup>ids.at(index);
-        console.log(formGroupIndexed, 'formgroupIndexed');
         formGroupIndexed.controls['idValue'].reset();
       }
     }
@@ -920,7 +887,6 @@ export class RegisterOtherDetailsComponent
           }
         }
       }
-      if (c > 1 || c === 0 || cflag) console.log('print data');
     }
     if (healthidval && c === 1 && !cflag) {
       this.openDialogForValidate();
@@ -944,7 +910,6 @@ export class RegisterOtherDetailsComponent
       },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('result', result);
       if (result) {
         if (result.clearHealthID === true) {
           // (<FormGroup>this.otherDetailsForm.controls["healthId"]).patchValue(
@@ -1073,9 +1038,7 @@ export class HealthIdValidateComponent implements OnInit, DoCheck {
     private confirmationValService: ConfirmationService,
     private router: Router,
     // private rdservice: RddeviceService,
-  ) {
-    console.log('popupdata');
-  }
+  ) {}
   valhealthId: any = this.data.healthId;
   healthIdMode: any = this.data.authenticationMode;
   enableHealthIDCard: any = false;
@@ -1090,7 +1053,6 @@ export class HealthIdValidateComponent implements OnInit, DoCheck {
     }
     this.healthIdValidateForm = this.createOtpValidationForm();
     this.healthIdSearchForm = this.createSearchHealthIDForm();
-    console.log('popupdata', this.valhealthId);
     if (this.valhealthId === 'NO') {
       this.enablehealthIdOTP = 'form';
     } else {

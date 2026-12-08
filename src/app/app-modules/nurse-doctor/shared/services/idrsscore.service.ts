@@ -157,20 +157,15 @@ export class IdrsscoreService {
 
   setIDRSFamilyScore(score: any) {
     this.IRDSscore = score;
-    console.log('score', score);
     this.IDRSFamilyScore.next(score);
-    console.log('score value', this.IDRSFamilyScore);
   }
   setConfirmedDisease(score: any) {
     this.confirmedValue = score;
-    console.log('score', score);
     this.confirmed.next(score);
-    console.log('score value', this.confirmed);
   }
 
   setdymmyvalue(disease: any) {
     this.dummyValue.next(disease);
-    console.log('testing');
   }
 
   clearMessage() {
@@ -181,16 +176,12 @@ export class IdrsscoreService {
 
   setIDRSScoreWaist(score: any) {
     this.IRDSscoreWaist = score;
-    console.log('score', score);
     this.IDRSWaistScore.next(score);
-    console.log('score value', this.IDRSWaistScore);
   }
 
   setIRDSscorePhysicalActivity(score: any) {
     this.IRDSscorePhysicalActivity = score;
-    console.log('score', score);
     this.IDRSPhysicalActivityScore.next(score);
-    console.log('score value', this.IDRSPhysicalActivityScore);
   }
   // to check the idrs score to unable the update button
   setIDRSScoreFlag() {

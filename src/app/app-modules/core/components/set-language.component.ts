@@ -38,12 +38,8 @@ export class SetLanguageComponent {
       (languageResponse: any) => {
         this.currentLanguageObject = languageResponse;
       },
-      (err: any) => {
-        console.log(err);
-      },
-      () => {
-        console.log('completed');
-      },
+      (err: any) => {},
+      () => {},
     );
     languageSubscription.unsubscribe();
   }

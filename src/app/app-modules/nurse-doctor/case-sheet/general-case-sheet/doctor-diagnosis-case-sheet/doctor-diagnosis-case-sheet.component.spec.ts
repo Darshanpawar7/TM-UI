@@ -448,7 +448,7 @@ describe('DoctorDiagnosisCaseSheetComponent', () => {
       ]);
     });
 
-    it('logs lookup errors', () => {
+    it('handles lookup errors', () => {
       master.getVaccinationTypeAndDoseMaster.and.returnValue(
         throwingObs({ errorMessage: 'm' }),
       );
@@ -456,10 +456,10 @@ describe('DoctorDiagnosisCaseSheetComponent', () => {
         throwingObs({ errorMessage: 'p' }),
       );
       component.beneficiaryDetails = { ageVal: 30 };
-      component.getVaccinationTypeAndDoseMaster();
-      component.getPreviousCovidVaccinationDetails([], []);
-      expect(console.log).toHaveBeenCalledWith('error', 'm');
-      expect(console.log).toHaveBeenCalledWith('error', 'p');
+      expect(() => component.getVaccinationTypeAndDoseMaster()).not.toThrow();
+      expect(() =>
+        component.getPreviousCovidVaccinationDetails([], []),
+      ).not.toThrow();
     });
   });
 });

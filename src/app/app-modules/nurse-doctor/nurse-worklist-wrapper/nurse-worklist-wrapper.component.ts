@@ -45,7 +45,6 @@ export class NurseWorklistWrapperComponent implements OnInit, DoCheck {
   }
 
   public tabChanged(tabChangeEvent: MatTabChangeEvent): void {
-    console.log('changedtab', tabChangeEvent.index);
     if (tabChangeEvent.index === 3) this.nurseService.setIsMMUTC('yes');
     else this.nurseService.setIsMMUTC('no');
   }

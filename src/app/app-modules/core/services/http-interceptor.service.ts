@@ -326,7 +326,6 @@ export class HttpInterceptorService implements HttpInterceptor {
       },
       (err: any) => {
         // Silently fail - let normal error handling take over
-        console.warn('Failed to extend session', err);
       },
     );
   }

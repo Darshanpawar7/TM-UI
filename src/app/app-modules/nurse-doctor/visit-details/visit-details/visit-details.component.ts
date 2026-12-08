@@ -86,7 +86,6 @@ export class PatientVisitDetailsComponent
       const visitID = this.sessionstorage.getItem('visitID');
       const benRegID = this.sessionstorage.getItem('beneficiaryRegID');
       this.disableVisit = true;
-      console.log('disable Visit', this.disableVisit);
       this.getVisitDetails(visitID, benRegID);
     }
     const specialistFlagString = this.sessionstorage.getItem('specialistFlag');
@@ -94,7 +93,6 @@ export class PatientVisitDetailsComponent
       specialistFlagString !== null &&
       parseInt(specialistFlagString) === 100
     ) {
-      console.log('MMUSpecialist');
       const visitID = this.sessionstorage.getItem('visitID');
       const benRegID = this.sessionstorage.getItem('beneficiaryRegID');
       this.getMMUVisitDetails(visitID, benRegID);
@@ -120,10 +118,6 @@ export class PatientVisitDetailsComponent
       this.masterdataService.visitDetailMasterData$.subscribe((masterData) => {
         if (masterData) {
           this.templateNurseMasterData = masterData;
-          console.log(
-            'Visit reason and category',
-            this.templateNurseMasterData,
-          );
           this.templateVisitReasons = this.templateNurseMasterData.visitReasons;
           this.templateVisitCategories =
             this.templateNurseMasterData.visitCategories;
@@ -182,7 +176,6 @@ export class PatientVisitDetailsComponent
             this.disableVisit = true;
           }
           if (visitCategory === 'COVID-19 Screening') {
-            console.log('visitData', value.data);
             const visitDetails = value.data.covid19NurseVisitDetail;
             this.doctorService.fileIDs =
               value.data.covid19NurseVisitDetail.fileIDs;
@@ -237,7 +230,6 @@ export class PatientVisitDetailsComponent
             this.patientVisitDetailsForm.patchValue(visitDetails);
           }
           if (visitCategory === 'COVID-19 Screening') {
-            console.log('visitData', value.data);
             const visitDetails = value.data.covid19NurseVisitDetail;
             this.doctorService.fileIDs =
               value.data.covid19NurseVisitDetail.fileIDs;

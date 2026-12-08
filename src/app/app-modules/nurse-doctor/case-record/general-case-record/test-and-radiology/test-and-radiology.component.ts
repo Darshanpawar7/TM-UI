@@ -83,7 +83,6 @@ export class TestAndRadiologyComponent implements OnInit, OnDestroy, DoCheck {
     this.fetchEcgAbnormalFindings();
 
     this.testInVitalsService.vitalRBSTestResult$.subscribe((response) => {
-      console.log('vital subscription response: ', response);
       if (response.visitCode) {
         if (response.rbsTestResult) {
           this.vitalsRBSResp = null;
@@ -184,7 +183,6 @@ export class TestAndRadiologyComponent implements OnInit, OnDestroy, DoCheck {
       this.labResults = [vitalsRBSResponse].concat(this.labResults);
 
       this.filteredLabResults = this.labResults;
-      console.log(this.filteredLabResults, 'DATAAAAAAAAAAAAA');
 
       this.currentLabPageChanged({
         page: this.currentLabActivePage,
@@ -251,9 +249,7 @@ export class TestAndRadiologyComponent implements OnInit, OnDestroy, DoCheck {
     this.testResultsSubscription = this.doctorService
       .getCaseRecordAndReferDetails(beneficiaryRegID, visitID, visitCategory)
       .subscribe((res: any) => {
-        console.log('response archive', res);
         if (res && res.statusCode === 200 && res.data) {
-          console.log('labresult', res.data.LabReport);
           this.labResults = res.data.LabReport.filter((lab: any) => {
             return lab.procedureType === 'Laboratory';
           });
@@ -270,7 +266,6 @@ export class TestAndRadiologyComponent implements OnInit, OnDestroy, DoCheck {
               }
             });
           }
-          console.log('stripsNotAvailable', this.filteredLabResults);
 
           if (this.vitalsRBSResp) {
             this.labResults = [this.vitalsRBSResp].concat(this.labResults);
@@ -309,9 +304,7 @@ export class TestAndRadiologyComponent implements OnInit, OnDestroy, DoCheck {
         this.sessionstorage.getItem('visitCode'),
       )
       .subscribe((res: any) => {
-        console.log('response archive', res);
         if (res && res.statusCode === 200 && res.data) {
-          console.log('labresult', res.data.LabReport);
           mmulabResults = res.data.LabReport.filter((lab: any) => {
             return lab.procedureType === 'Laboratory';
           });
@@ -356,7 +349,6 @@ export class TestAndRadiologyComponent implements OnInit, OnDestroy, DoCheck {
                     }
                   });
                 }
-                console.log('stripsNotAvailable', this.filteredLabResults);
 
                 if (this.vitalsRBSResp) {
                   // this.labResults.push(this.vitalsRBSResp);
@@ -479,14 +471,12 @@ export class TestAndRadiologyComponent implements OnInit, OnDestroy, DoCheck {
   }
   currentLabPagedList: any = [];
   currentLabPageChanged(event: any): void {
-    console.log('called', event);
     const startItem = (event.page - 1) * event.itemsPerPage;
     const endItem = event.page * event.itemsPerPage;
     this.currentLabPagedList = this.filteredLabResults.slice(
       startItem,
       endItem,
     );
-    console.log('list', this.currentLabPagedList);
   }
 
   showTestResult(fileIDs: any) {
@@ -580,18 +570,15 @@ export class TestAndRadiologyComponent implements OnInit, OnDestroy, DoCheck {
 
   previousLabPagedList: any = [];
   previousLabPageChanged(event: any): void {
-    console.log('called', event);
     const startItem = (event.page - 1) * event.itemsPerPage;
     const endItem = event.page * event.itemsPerPage;
     this.previousLabPagedList = this.filteredArchivedLabResults.slice(
       startItem,
       endItem,
     );
-    console.log('list', this.previousLabPagedList);
   }
 
   showArchivedRadiologyTestResult(radiologyReport: any) {
-    console.log('reports', radiologyReport);
     this.dialog.open(ViewTestReportComponent, {
       data: radiologyReport,
       width: 0.8 * window.innerWidth + 'px',
@@ -601,8 +588,6 @@ export class TestAndRadiologyComponent implements OnInit, OnDestroy, DoCheck {
   }
 
   resetArchived() {
-    console.log('hwere');
-
     this.archivedLabResults = [];
     this.filteredArchivedLabResults = [];
     this.archivedRadiologyResults = [];

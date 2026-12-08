@@ -146,7 +146,6 @@ export class PastHistoryComponent implements OnInit, DoCheck, OnDestroy {
       this.masterdataService.nurseMasterData$.subscribe((masterData) => {
         if (masterData && masterData.illnessTypes && masterData.surgeryTypes) {
           this.nurseMasterDataSubscription.unsubscribe();
-          console.log('Nurse Master Called==');
 
           this.illnessMasterData = masterData.illnessTypes.slice();
           this.filteredIllnessMasterData = masterData.illnessTypes.slice();
@@ -167,8 +166,6 @@ export class PastHistoryComponent implements OnInit, DoCheck, OnDestroy {
           this.addPastIllness();
           this.addPastSurgery();
 
-          console.log('Add Past Illness Called==');
-
           this.changeDetectorRef.detectChanges();
 
           const specialistFlagString =
@@ -180,8 +177,6 @@ export class PastHistoryComponent implements OnInit, DoCheck, OnDestroy {
             const visitID = this.sessionstorage.getItem('visitID');
             const benRegID = this.sessionstorage.getItem('beneficiaryRegID');
             this.getGeneralHistory(benRegID, visitID);
-
-            console.log('General History Called==');
           }
 
           if (String(this.mode) === 'view') {
@@ -274,7 +269,6 @@ export class PastHistoryComponent implements OnInit, DoCheck, OnDestroy {
 
       this.previousSelectedIllnessTypeList[i] = illness;
     }
-    console.log('IllnessMaster', this.pastIllnessSelectList);
   }
 
   handlePastHistorySurgeryData() {
@@ -305,8 +299,6 @@ export class PastHistoryComponent implements OnInit, DoCheck, OnDestroy {
         }
         this.filterPastSurgeryType(temp[i].surgeryType, i);
       }
-
-      console.log('FormArray', formArray);
 
       if (i + 1 < temp.length) this.addPastSurgery();
     }

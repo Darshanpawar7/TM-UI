@@ -62,7 +62,6 @@ export class DiagnosisSearchDirective {
     const searchTerm =
       this.diagnosisListForm.value.viewProvisionalDiagnosisProvided;
     if (searchTerm.length > 2) {
-      console.log(this.previousSelected, 'DIAGNOSIS ADDED');
       const dialogRef = this.dialog.open(DiagnosisSearchComponent, {
         width: '800px',
         data: {
@@ -73,7 +72,6 @@ export class DiagnosisSearchDirective {
       });
 
       dialogRef.afterClosed().subscribe((result) => {
-        console.log('result', result);
         if (result) {
           const formArray = this.diagnosisListForm.parent as FormArray;
           const len = formArray.length;

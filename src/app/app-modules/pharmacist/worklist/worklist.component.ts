@@ -114,8 +114,6 @@ export class WorklistComponent implements OnInit, OnDestroy, DoCheck {
     this.pharmacistService.getPharmacistWorklist().subscribe(
       (data: any) => {
         if (data && data.statusCode === 200 && data.data) {
-          console.log('pharmacist worklist', data.data);
-
           const benlist = this.loadDataToBenList(data.data);
           this.beneficiaryList = benlist;
           this.filteredBeneficiaryList = benlist;
@@ -126,10 +124,6 @@ export class WorklistComponent implements OnInit, OnDestroy, DoCheck {
             sectionCount.sno = index + 1;
           });
           this.filterTerm = null;
-          console.log(
-            'this.filteredBeneficiaryList',
-            this.filteredBeneficiaryList,
-          );
         } else {
           this.confirmationService.alert(data.errorMessage, 'error');
           this.dataSource.data = [];
@@ -142,11 +136,9 @@ export class WorklistComponent implements OnInit, OnDestroy, DoCheck {
     );
   }
   pageChanged(event: any): void {
-    console.log('called', event);
     const startItem = (event.page - 1) * event.itemsPerPage;
     const endItem = event.page * event.itemsPerPage;
     this.pagedList = this.filteredBeneficiaryList.slice(startItem, endItem);
-    console.log('list', this.pagedList);
   }
   loadDataToBenList(data: any) {
     data.forEach((element: any) => {
@@ -229,7 +221,6 @@ export class WorklistComponent implements OnInit, OnDestroy, DoCheck {
   }
 
   loadPharmaPage(beneficiary: any) {
-    console.log(beneficiary);
     const data = {
       beneficiaryRegID: beneficiary.beneficiaryRegID,
       beneficiaryID: null,

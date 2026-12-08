@@ -287,18 +287,15 @@ export class DoctorDiagnosisCaseSheetComponent
       ) {
         this.tempComp =
           this.caseRecords.diagnosis.complicationOfCurrentPregnancy;
-        console.log('tempComp' + this.tempComp);
         this.indexComplication = this.tempComp.indexOf(
           'Other-complications : null',
         );
-        console.log('indexComp' + this.indexComplication);
         if (this.indexComplication !== -1) {
           this.tempComplication = true;
           this.newComp = this.tempComp.replace(
             ', Other-complications : null',
             '',
           );
-          console.log('newComp' + this.newComp);
         } else {
           this.tempComplication = false;
         }
@@ -353,7 +350,6 @@ export class DoctorDiagnosisCaseSheetComponent
         }
 
         if (this.referDetails && this.referDetails.referralReason) {
-          console.log('institute', this.referDetails.referralReason);
           for (let i = 0; i < this.referDetails.referralReason.length; i++) {
             if (this.referDetails.referralReason[i]) {
               this.referralReasonList += this.referDetails.referralReason[i];
@@ -396,7 +392,6 @@ export class DoctorDiagnosisCaseSheetComponent
   downloadSign() {
     this.getUserId().subscribe((userId) => {
       const userIdToUse = this.beneficiaryDetails?.tCSpecialistUserID ?? userId;
-      console.log('User', userIdToUse);
 
       this.doctorService.downloadSign(userIdToUse).subscribe(
         (response: any) => {
@@ -455,7 +450,6 @@ export class DoctorDiagnosisCaseSheetComponent
     this.registrarService.getHealthIdDetails(data).subscribe(
       (healthIDDetails: any) => {
         if (healthIDDetails.statusCode === 200) {
-          console.log('healthID', healthIDDetails);
           if (
             healthIDDetails.data !== undefined &&
             healthIDDetails.data.BenHealthDetails !== undefined &&
@@ -517,9 +511,7 @@ export class DoctorDiagnosisCaseSheetComponent
               }
             }
           },
-          (err) => {
-            console.log('error', err.errorMessage);
-          },
+          (err) => {},
         );
       }
     }
@@ -559,9 +551,7 @@ export class DoctorDiagnosisCaseSheetComponent
             }
           }
         },
-        (err) => {
-          console.log('error', err.errorMessage);
-        },
+        (err) => {},
       );
   }
 

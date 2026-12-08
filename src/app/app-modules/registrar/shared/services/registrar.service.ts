@@ -68,7 +68,6 @@ export class RegistrarService {
     return this.http
       .post(environment.registrarMasterDataUrl, tmpSPID)
       .subscribe((res: any) => {
-        console.log(JSON.stringify(res.data), 'json data');
         if (res.data) this.registrationMasterDetails.next(res.data);
       });
   }
@@ -80,7 +79,6 @@ export class RegistrarService {
       })
       .subscribe((res: any) => {
         if (res.json().data) {
-          console.log(res.json().data, 'res json data');
           this.beneficiaryDetails.next(res.json().data);
         }
       });

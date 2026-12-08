@@ -166,7 +166,6 @@ export class GeneralReferComponent implements OnInit, DoCheck, OnDestroy {
     this.doctorMasterDataSubscription =
       this.masterdataService.doctorMasterData$.subscribe((masterData) => {
         if (masterData) {
-          console.log('masterData=', masterData);
           this.higherHealthcareCenter = masterData.higherHealthCare;
           if (this.higherHealthcareCenter.length === 0) {
             this.instituteFlag = false;
@@ -177,8 +176,6 @@ export class GeneralReferComponent implements OnInit, DoCheck, OnDestroy {
           }
           this.additionalServices = masterData.additionalServices;
           //to add correct name by checking it from masterdata
-          console.log(masterData.revisitDate);
-          console.log('hi');
           this.revisitDate = masterData.revisitDate;
 
           if (String(this.referMode) === 'view') {
@@ -221,9 +218,7 @@ export class GeneralReferComponent implements OnInit, DoCheck, OnDestroy {
         if (arr.length > 0) temp.push(arr[0]);
       });
     }
-    console.log('line96' + temp.slice());
     referDetails.refrredToAdditionalServiceList = temp.slice();
-    console.log('referDetails', referDetails);
     const referedToInstitute = this.higherHealthcareCenter.filter(
       (item: any) => {
         return item.institutionID === referDetails.referredToInstituteID;
@@ -232,8 +227,6 @@ export class GeneralReferComponent implements OnInit, DoCheck, OnDestroy {
     if (referedToInstitute.length > 0) {
       referDetails.referredToInstituteName = referedToInstitute[0];
     }
-    console.log('referredDet=' + referDetails);
-    console.log('revisitDate' + this.revisitDate);
     referDetails.revisitDate = this.revisitDate;
     referDetails.referralReason = this.referralReason;
     this.referForm.patchValue({ referralReason: referDetails.referralReason });
@@ -278,7 +271,6 @@ export class GeneralReferComponent implements OnInit, DoCheck, OnDestroy {
   public additionalservices(selected: any): void {
     if (selected !== null && selected.length > 0) {
       this.selectValueService = selected.length;
-      console.log(this.selectValue);
     }
   }
 
@@ -287,8 +279,6 @@ export class GeneralReferComponent implements OnInit, DoCheck, OnDestroy {
       this.selectValue = 1;
       this.healthCareReferred = true;
     } // should display the selected option.
-
-    console.log(this.selectValue);
   }
 
   getPreviousReferralHistory() {

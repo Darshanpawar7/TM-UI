@@ -40,10 +40,6 @@ export class DoctorService {
   ) {}
 
   getDoctorWorklist() {
-    console.log(
-      'getDoctorWorklistUrl',
-      this.sessionstorage.getItem('providerServiceID'),
-    );
     const serviceLineDetails: any =
       this.sessionstorage.getItem('serviceLineDetails');
     const vanID = JSON.parse(serviceLineDetails).vanID;
@@ -118,11 +114,6 @@ export class DoctorService {
       isSpecialist: isSpecialist,
       doctorSignatureFlag: doctorSignatureFlag,
     };
-
-    console.log(
-      'Doctor Covid CARE Visit Details',
-      JSON.stringify(NCDScreeningDetails, null, 4),
-    );
 
     return this.http.post(
       environment.saveDoctorNCDScreeningDetails,
@@ -270,10 +261,6 @@ export class DoctorService {
       tcRequest: tcRequest,
       diagnosis: diagnosis,
     });
-    console.log(
-      'Doctor Cancer visit Details',
-      JSON.stringify(cancerRequest, null, 4),
-    );
     return this.http.post(
       environment.saveDoctorCancerScreeningDetails,
       cancerRequest,
@@ -297,7 +284,6 @@ export class DoctorService {
   }
 
   getCancerVitalsDetails(beneficiaryID: string, visitID: string) {
-    console.log(beneficiaryID, visitID, 'null something');
     return this.http.post(environment.getCancerScreeningVitalsDetails, {
       benRegID: beneficiaryID,
       benVisitID: visitID,
@@ -439,11 +425,6 @@ export class DoctorService {
         },
       );
 
-    console.log(
-      'Update Examination details',
-      JSON.stringify(examinationDetails, null, 4),
-    );
-
     return this.http.post(
       environment.updateCancerScreeningExamination,
       examinationDetails,
@@ -498,7 +479,6 @@ export class DoctorService {
         otherDetails,
       ),
     };
-    console.log('Updated Cancer History', JSON.stringify(temp, null, 4));
     return this.http.post(environment.updateCancerScreeningHistory, temp);
   }
 
@@ -592,7 +572,6 @@ export class DoctorService {
       temp,
     );
 
-    console.log('qc', JSON.stringify(quickConsultation, null, 4));
     return this.http.post(environment.saveDoctorGeneralQuickConsult, {
       quickConsultation,
     });
@@ -633,10 +612,6 @@ export class DoctorService {
       temp,
     );
 
-    console.log(
-      'updated quick consultation',
-      JSON.stringify(quickConsultation, null, 4),
-    );
     return this.http.post(
       environment.updateGeneralOPDQuickConsultDoctorDetails,
       {
@@ -722,10 +697,6 @@ export class DoctorService {
       { benFlowID: this.sessionstorage.getItem('benFlowID') },
       patientVisitFormValue.patientFileUploadDetailsForm,
     );
-    console.log(
-      'Update NCD Screening Data',
-      JSON.stringify(ncdScreeningDetails, null, 4),
-    );
 
     return this.http.post(
       environment.updateNCDScreeningDetails,
@@ -798,10 +769,6 @@ export class DoctorService {
       doctorSignatureFlag: doctorSignatureFlag,
     };
 
-    console.log(
-      'ANC Doctor Visit Details',
-      JSON.stringify(ancVisitDetails, null, 4),
-    );
     return this.http.post(environment.saveDoctorANCDetails, ancVisitDetails);
   }
 
@@ -936,11 +903,6 @@ export class DoctorService {
       doctorSignatureFlag: doctorSignatureFlag,
     };
 
-    console.log(
-      'Doctor Visit Details',
-      JSON.stringify(generalVisitDetails, null, 4),
-    );
-
     return this.http.post(
       environment.saveDoctorGeneralOPDDetails,
       generalVisitDetails,
@@ -1014,11 +976,6 @@ export class DoctorService {
       doctorSignatureFlag: doctorSignatureFlag,
     };
 
-    console.log(
-      'Doctor NCD CARE Visit Details',
-      JSON.stringify(ncdCareVisitDetails, null, 4),
-    );
-
     return this.http.post(
       environment.saveDoctorNCDCareDetails,
       ncdCareVisitDetails,
@@ -1081,11 +1038,6 @@ export class DoctorService {
       tcRequest: tcRequest,
       isSpecialist: isSpecialist,
     };
-
-    console.log(
-      'Doctor Covid-19 Screening Visit Details',
-      JSON.stringify(covidVisitDetails, null, 4),
-    );
 
     return this.http.post(
       environment.saveDoctorCovidDetails,
@@ -1421,11 +1373,6 @@ export class DoctorService {
       benVisitID: this.sessionstorage.getItem('visitID'),
     };
 
-    console.log(
-      'Update General History',
-      JSON.stringify(updatedHistoryDetails, null, 4),
-    );
-
     if (visitCategory === 'ANC') {
       delete updatedHistoryDetails.feedingHistory;
       delete updatedHistoryDetails.developmentHistory;
@@ -1652,8 +1599,6 @@ export class DoctorService {
         allergicList: allergyList,
       },
     );
-    console.log('docrisky', personalHistoryFormValue);
-    console.log('docriskyyy', personalHistoryForm);
     return personalHistoryData;
   }
 
@@ -1808,7 +1753,6 @@ export class DoctorService {
         benVisitID: this.sessionstorage.getItem('visitID'),
       },
     );
-    console.log('Vitals Form', patientVitalData);
     if (visitCategory === 'ANC') {
       return this.http.post(
         environment.updateANCVitalsDetailsUrl,
@@ -1911,11 +1855,6 @@ export class DoctorService {
         benVisitID: this.sessionstorage.getItem('visitID'),
       };
 
-      console.log(
-        'Update ANC Examination',
-        JSON.stringify(updatedExaminationDetails, null, 4),
-      );
-
       return this.http.post(
         environment.updateANCExaminationDetailsUrl,
         updatedExaminationDetails,
@@ -1970,11 +1909,6 @@ export class DoctorService {
         benVisitID: this.sessionstorage.getItem('visitID'),
       };
 
-      console.log(
-        'Update PNC Examination',
-        JSON.stringify(updatedExaminationDetails, null, 4),
-      );
-
       return this.http.post(
         environment.updatePNCExaminationDetailsUrl,
         updatedExaminationDetails,
@@ -2028,11 +1962,6 @@ export class DoctorService {
         visitCode: this.sessionstorage.getItem('visitCode'),
         benVisitID: this.sessionstorage.getItem('visitID'),
       };
-
-      console.log(
-        'Update General OPD Examination',
-        JSON.stringify(updatedExaminationDetails, null, 4),
-      );
 
       return this.http.post(
         environment.updateGeneralOPDExaminationDetailsUrl,
@@ -2218,7 +2147,6 @@ export class DoctorService {
       diagnosisFormData.ncdCareType = diagnosisFormData.ncdCareType.ncdCareType;
     }
 
-    console.log('NCD Doc', diagnosisForm.value);
     const diagnosisData = Object.assign({}, diagnosisFormData, otherDetails);
     return diagnosisData;
   }
@@ -2264,7 +2192,6 @@ export class DoctorService {
     );
     let prescribedDrugs = prescriptionFormValue.prescribedDrugs;
     prescribedDrugs = prescribedDrugs.filter((item: any) => !!item.createdBy);
-    console.log('these to send', prescribedDrugs);
     return prescribedDrugs;
   }
 
@@ -2273,7 +2200,6 @@ export class DoctorService {
   }
 
   postGeneralRefer(referForm: any, otherDetails: any) {
-    console.log('testt1279' + referForm);
     const referFormData = JSON.parse(JSON.stringify(referForm.value));
     if (referFormData.referredToInstituteName) {
       referFormData.referredToInstituteID =
@@ -2384,11 +2310,6 @@ export class DoctorService {
       doctorSignatureFlag: doctorSignatureFlag,
     };
 
-    console.log(
-      'PNC Doctor Visit Details',
-      JSON.stringify(pncVisitDetails, null, 4),
-    );
-
     return this.http.post(environment.savePNCDoctorDetailsUrl, pncVisitDetails);
   }
 
@@ -2447,11 +2368,6 @@ export class DoctorService {
       temp.newBornHealthStatus = temp.newBornHealthStatus.newBornHealthStatus;
     }
     const updatedPNCDetails = Object.assign({}, temp, otherDetails);
-
-    console.log(
-      'json',
-      JSON.stringify({ PNCDetails: updatedPNCDetails }, null, 4),
-    );
 
     return this.http.post(environment.updatePNCDetailsUrl, {
       PNCDetails: updatedPNCDetails,
@@ -2629,7 +2545,6 @@ export class DoctorService {
       patientMedicalForm.controls['patientCaseRecordForm']
     )).controls['generalDiagnosisForm'];
     const referForm = patientMedicalForm.controls['patientReferForm'];
-    console.log('Revisit Value' + referForm.controls['revisitDate'].value);
     const updatedDoctorDiagnosis = {
       findings: this.postGeneralCaseRecordFindings(findingForm, otherDetails),
       diagnosis: this.postGeneralCaseRecordDiagnosis(
@@ -2664,11 +2579,6 @@ export class DoctorService {
       isSpecialist: otherDetails.isSpecialist,
       doctorSignatureFlag: doctorSignatureFlag,
     };
-
-    console.log(
-      'updated doctor details',
-      JSON.stringify(updatedDoctorDiagnosis, null, 4),
-    );
 
     if (visitCategory === 'ANC') {
       return this.http.post(
@@ -2759,14 +2669,10 @@ export class DoctorService {
   }
 
   getMMUCasesheetData(caseSheetRequest: any) {
-    console.log('get here in serv', caseSheetRequest);
-
     return this.http.post(environment.getMMUCasesheetDataUrl, caseSheetRequest);
   }
 
   getTMCasesheetData(caseSheetRequest: any) {
-    console.log('get here in serv', caseSheetRequest);
-
     return this.http.post(environment.getTMCasesheetDataUrl, caseSheetRequest);
   }
 
@@ -2797,7 +2703,6 @@ export class DoctorService {
   }
 
   beneficiaryTCRequestStatus(beneficiaryTCRequest: any) {
-    console.log(JSON.stringify(beneficiaryTCRequest));
     return this.http.post(
       environment.beneficiaryTCRequestStatusUrl,
       beneficiaryTCRequest,
@@ -2808,7 +2713,6 @@ export class DoctorService {
     const serviceLineDetails: any =
       this.sessionstorage.getItem('serviceLineDetails');
     const vanID = JSON.parse(serviceLineDetails).vanID;
-    console.log('vanID', vanID);
 
     return this.http.get(environment.getSwymedMailUrl + `/${vanID}`);
   }
@@ -2830,10 +2734,6 @@ export class DoctorService {
       diagnosisDetails,
       otherDetails,
       { doctorSignatureFlag: doctorSignatureFlag },
-    );
-    console.log(
-      'saveSpecialistCancerObservation',
-      JSON.stringify({ diagnosis }, null, 4),
     );
     return this.http.post(environment.saveSpecialistCancerObservationUrl, {
       diagnosis,
@@ -2953,11 +2853,6 @@ export class DoctorService {
       visitCode: this.sessionstorage.getItem('visitCode'),
       benVisitID: this.sessionstorage.getItem('visitID'),
     };
-
-    console.log(
-      'Update NCD Screening History',
-      JSON.stringify(updatedHistoryDetails, null, 4),
-    );
 
     if (visitCategory === 'NCD screening') {
       return this.http.post(

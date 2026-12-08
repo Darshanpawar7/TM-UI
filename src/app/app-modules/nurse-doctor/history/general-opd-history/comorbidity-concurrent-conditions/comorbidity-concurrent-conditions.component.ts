@@ -78,7 +78,6 @@ export class ComorbidityConcurrentConditionsComponent
     readonly sessionstorage: SessionStorageService,
   ) {
     this.nurseService.listen().subscribe((m: any) => {
-      console.log(m);
       this.onComorbidFilterClick(m);
     });
   }

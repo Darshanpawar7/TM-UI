@@ -126,7 +126,6 @@ export class BeneficiaryPlatformHistoryComponent implements OnInit, DoCheck {
   serviceOnState: any = [];
   getServiceOnState() {
     this.doctorService.getServiceOnState().subscribe((res: any) => {
-      console.log('resinstate', res);
       if (res.statusCode === 200) {
         this.serviceOnState = this.getStateServiceActivity(res.data);
       }
@@ -170,13 +169,11 @@ export class BeneficiaryPlatformHistoryComponent implements OnInit, DoCheck {
 
   getMMUHistory() {
     this.doctorService.getMMUHistory().subscribe((data: any) => {
-      console.log('data', data);
       if (data.statusCode === 200) {
         this.hideMMUFetch = true;
         const services = this.serviceOnState;
         this.serviceOnState = [];
         this.serviceOnState = this.checkServiceLoader(services, 2);
-        console.log('dataget', JSON.stringify(data, null, 4));
         this.filteredMMUHistory = data.data;
         this.dataSource.data = data.data;
         this.dataSource.paginator = this.paginator;
@@ -193,7 +190,6 @@ export class BeneficiaryPlatformHistoryComponent implements OnInit, DoCheck {
         service.serviceLoaded = true;
       }
     });
-    console.log(services, 'servicechane');
 
     return services;
   }
@@ -221,21 +217,18 @@ export class BeneficiaryPlatformHistoryComponent implements OnInit, DoCheck {
 
   previousMMUHistoryPagedList: any = [];
   previousMMUHistoryPageChanged(event: any): void {
-    console.log('called', event);
     const startItem = (event.page - 1) * event.itemsPerPage;
     const endItem = event.page * event.itemsPerPage;
     this.previousMMUHistoryPagedList = this.dataSource.data.slice(
       startItem,
       endItem,
     );
-    console.log('list', this.previousMMUHistoryPagedList);
   }
 
   getVisitDetails(serviceType: any, visit: any, print: any) {
     this.confirmationService
       .confirm('info', this.current_language_set.alerts.info.viewCasesheet)
       .subscribe((res) => {
-        console.log('print', print);
         if (res) {
           this.sessionstorage.setItem(
             'previousCaseSheetVisitCode',
@@ -282,11 +275,8 @@ export class BeneficiaryPlatformHistoryComponent implements OnInit, DoCheck {
   filteredMCTSHistory: any = [];
   getMCTSHistory() {
     this.doctorService.getMCTSHistory().subscribe((data: any) => {
-      console.log('data', data);
-
       if (data.statusCode === 200) {
         this.hideMCTSFetch = true;
-        console.log('dataget', data);
         const services = this.serviceOnState;
         this.serviceOnState = [];
         this.serviceOnState = this.checkServiceLoader(services, 6);
@@ -325,14 +315,12 @@ export class BeneficiaryPlatformHistoryComponent implements OnInit, DoCheck {
 
   previousMCTSHistoryPagedList: any = [];
   previousMCTSHistoryPageChanged(event: any): void {
-    console.log('called', event);
     const startItem = (event.page - 1) * event.itemsPerPage;
     const endItem = event.page * event.itemsPerPage;
     this.previousMCTSHistoryPagedList = this.filteredMCTSHistory.slice(
       startItem,
       endItem,
     );
-    console.log('list', this.previousMCTSHistoryPagedList);
   }
 
   hide104Fetch = false;
@@ -341,14 +329,11 @@ export class BeneficiaryPlatformHistoryComponent implements OnInit, DoCheck {
   filtered104History: any = [];
   get104History() {
     this.doctorService.get104History().subscribe((data: any) => {
-      console.log('data', data);
-
       if (data.statusCode === 200) {
         this.hide104Fetch = true;
         const services = this.serviceOnState;
         this.serviceOnState = [];
         this.serviceOnState = this.checkServiceLoader(services, 3);
-        console.log('dataget', data);
         this.historyOf104.data = data.data;
         this.filtered104History = data.data;
         this.historyOf104.paginator = this.paginator104;
@@ -384,14 +369,12 @@ export class BeneficiaryPlatformHistoryComponent implements OnInit, DoCheck {
 
   previous104HistoryPagedList: any = [];
   previous104HistoryPageChanged(event: any): void {
-    console.log('called', event);
     const startItem = (event.page - 1) * event.itemsPerPage;
     const endItem = event.page * event.itemsPerPage;
     this.previous104HistoryPagedList = this.filtered104History.slice(
       startItem,
       endItem,
     );
-    console.log('list', this.previous104HistoryPagedList);
   }
 
   callData: any;
@@ -400,7 +383,6 @@ export class BeneficiaryPlatformHistoryComponent implements OnInit, DoCheck {
     this.doctorService
       .getPatientMCTSCallHistory(callDetailID)
       .subscribe((data: any) => {
-        console.log('data', data);
         if (data.statusCode === 200) {
           this.showCallDetails(data.data);
         }
@@ -428,14 +410,11 @@ export class BeneficiaryPlatformHistoryComponent implements OnInit, DoCheck {
 
   getTMHistory() {
     this.doctorService.getTMHistory().subscribe((data: any) => {
-      console.log('data', data);
-
       if (data.statusCode === 200) {
         this.hideTMFetch = true;
         const services = this.serviceOnState;
         this.serviceOnState = [];
         this.serviceOnState = this.checkServiceLoader(services, 4);
-        console.log('dataget', JSON.stringify(data, null, 4));
         this.historyOfTM.data = data.data;
         this.filteredTMHistory = data.data;
         this.historyOfTM.paginator = this.TmPaginator;
@@ -466,7 +445,6 @@ export class BeneficiaryPlatformHistoryComponent implements OnInit, DoCheck {
         });
       }
     });
-    console.log('previous data', this.historyOfTM);
   }
 
   filterTMHistory(searchTerm?: string) {
@@ -493,13 +471,11 @@ export class BeneficiaryPlatformHistoryComponent implements OnInit, DoCheck {
 
   previousTMHistoryPagedList: any = [];
   previousTMHistoryPageChanged(event: any): void {
-    console.log('called', event);
     const startItem = (event.page - 1) * event.itemsPerPage;
     const endItem = event.page * event.itemsPerPage;
     this.previousTMHistoryPagedList = this.historyOfTM.data.slice(
       startItem,
       endItem,
     );
-    console.log('list', this.previousTMHistoryPagedList);
   }
 }

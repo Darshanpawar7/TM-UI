@@ -26,7 +26,6 @@ import {
   Inject,
   DoCheck,
   ViewChild,
-  OnChanges,
 } from '@angular/core';
 import { HttpServiceService } from '../../services/http-service.service';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
@@ -40,7 +39,7 @@ import { MasterdataService } from 'src/app/app-modules/nurse-doctor/shared/servi
   templateUrl: './diagnosis-search.component.html',
   styleUrls: ['./diagnosis-search.component.css'],
 })
-export class DiagnosisSearchComponent implements OnInit, DoCheck, OnChanges {
+export class DiagnosisSearchComponent implements OnInit, DoCheck {
   searchTerm: any;
   diagnosis$ = [];
   pageCount: any;
@@ -72,12 +71,7 @@ export class DiagnosisSearchComponent implements OnInit, DoCheck, OnChanges {
   async ngOnInit() {
     this.assignSelectedLanguage();
     await this.search(this.input.searchTerm, 0);
-    if (this.input.diagonasisType) console.log(this.input, 'ADDED Diagnosis');
     this.placeHolderSearch = this.input.diagonasisType;
-  }
-
-  ngOnChanges() {
-    console.log(this.input, 'ADDED Diagnosis');
   }
 
   ngDoCheck() {

@@ -70,14 +70,12 @@ export class ContactHistoryComponent
     readonly sessionstorage: SessionStorageService,
   ) {
     this.masterdataService.listen().subscribe((m: any) => {
-      console.log(m);
       this.onSymptomFilterClick(m);
     });
   }
   ngOnInit() {
     this.assignSelectedLanguage();
     this.sessionstorage.setItem('contact', 'null');
-    console.log('contactvalue' + this.patientCovidForm.value);
     this.getContactHistoryMasterData();
     // this.getContactDetails(benRegID, visitID);
   }
@@ -113,7 +111,6 @@ export class ContactHistoryComponent
           value.data !== null &&
           value.data.covidDetails !== null
         ) {
-          console.log('contactStatus', value.data.covidDetails.contactStatus);
           this.patientCovidForm.patchValue({
             contactStatus: value.data.covidDetails.contactStatus,
           });
@@ -147,7 +144,6 @@ export class ContactHistoryComponent
     this.contactHistoryMasterData =
       this.masterdataService.nurseMasterData$.subscribe((response) => {
         if (response !== null) {
-          console.log('contactmaster', response.covidContactHistoryMaster);
           this.contactArray = response.covidContactHistoryMaster;
           const selectedContact = this.contactArray.map(
             ({ contactHistory }: any) => contactHistory,
@@ -169,7 +165,6 @@ export class ContactHistoryComponent
   }
 
   contactSelected() {
-    console.log('ConsoleStaus' + this.contactStatus.length);
     if (this.contactStatus.length !== 0) {
       if (this.contactStatus.indexOf('None of the above') > -1) {
         this.sessionstorage.setItem('contact', 'false');
@@ -195,7 +190,6 @@ export class ContactHistoryComponent
   }
 
   onSymptomFilterClick(symp: any) {
-    console.log('Symptom Travel' + symp);
     this.allSymp = this.sessionstorage.getItem('allSymptom');
     if (this.allSymp === 'true') {
       this.contactReqiured = 'false';

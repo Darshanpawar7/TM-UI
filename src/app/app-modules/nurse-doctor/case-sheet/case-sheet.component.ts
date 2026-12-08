@@ -54,7 +54,6 @@ export class CaseSheetComponent implements OnInit, DoCheck {
   ngOnInit() {
     this.caseSheetCategory();
     this.serviceType = this.route.snapshot.params['serviceType'];
-    console.log('route1' + this.route.snapshot.params['serviceType']);
 
     const input = this.injector.get(MAT_DIALOG_DATA, null);
     if (input) {

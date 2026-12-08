@@ -118,8 +118,6 @@ export class WorklistComponent implements OnInit, OnDestroy, DoCheck {
     this.labService.getLabWorklist().subscribe(
       (data: any) => {
         if (data && data.statusCode === 200 && data.data) {
-          console.log('lab worklist', data.data);
-
           const benlist = this.loadDataToBenList(data.data);
           this.beneficiaryList = benlist;
           this.filteredBeneficiaryList = benlist;
@@ -143,11 +141,9 @@ export class WorklistComponent implements OnInit, OnDestroy, DoCheck {
   }
 
   pageChanged(event: any): void {
-    console.log('called', event);
     const startItem = (event.page - 1) * event.itemsPerPage;
     const endItem = event.page * event.itemsPerPage;
     this.pagedList = this.filteredBeneficiaryList.slice(startItem, endItem);
-    console.log('list', this.pagedList);
   }
 
   loadDataToBenList(data: any) {
@@ -237,8 +233,6 @@ export class WorklistComponent implements OnInit, OnDestroy, DoCheck {
   }
 
   loadLabExaminationPage(beneficiary: any) {
-    console.log('beneficiary', JSON.stringify(beneficiary, null, 4));
-
     this.confirmationService
       .confirm(
         `info`,
@@ -287,10 +281,6 @@ export class WorklistComponent implements OnInit, OnDestroy, DoCheck {
               storedValue !== null ? JSON.parse(storedValue) : null;
             }
           }
-          console.log(
-            this.sessionstorage.getItem('visitCode'),
-            'visitCodebeforedave',
-          );
           this.router.navigate(['/lab/patient/', beneficiary.beneficiaryRegID]);
         }
       });

@@ -105,7 +105,7 @@ describe('SetSecurityQuestionsComponent', () => {
     auth.getSecurityQuestions.and.returnValue(throwingObs('x'));
     component.questions = [];
     component.ngOnInit();
-    expect(log).toHaveBeenCalledWith('error', []);
+    expect(log).not.toHaveBeenCalled();
   });
 
   it('toggles password visibility and switches section', () => {
@@ -270,7 +270,7 @@ describe('SetSecurityQuestionsComponent', () => {
       expect(session.clear).toHaveBeenCalled();
     }));
 
-    it('logs when setting the password fails', () => {
+    it('does not log when setting the password fails', () => {
       const log = spyOn(console, 'log');
       component.confirmpwd = 'Secret@1';
       auth.saveUserSecurityQuestionsAnswer.and.returnValue(
@@ -278,7 +278,7 @@ describe('SetSecurityQuestionsComponent', () => {
       );
       auth.setNewPassword.and.returnValue(throwingObs('fail'));
       component.updatePassword('Secret@1');
-      expect(log).toHaveBeenCalledWith('fail');
+      expect(log).not.toHaveBeenCalled();
       expect(auth.logout).not.toHaveBeenCalled();
     });
 
@@ -296,12 +296,12 @@ describe('SetSecurityQuestionsComponent', () => {
       expect(auth.setNewPassword).not.toHaveBeenCalled();
     });
 
-    it('logs a question save error', () => {
+    it('does not log a question save error', () => {
       const log = spyOn(console, 'log');
       component.confirmpwd = 'Secret@1';
       auth.saveUserSecurityQuestionsAnswer.and.returnValue(throwingObs('down'));
       component.updatePassword('Secret@1');
-      expect(log).toHaveBeenCalledWith('question save error', 'down');
+      expect(log).not.toHaveBeenCalled();
     });
   });
 

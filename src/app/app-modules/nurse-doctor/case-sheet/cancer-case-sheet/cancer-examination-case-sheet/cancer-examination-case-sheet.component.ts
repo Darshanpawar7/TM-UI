@@ -96,10 +96,6 @@ export class CancerExaminationCaseSheetComponent
     )
       this.diagnosisdetails = this.casesheetData.doctorData.diagnosis;
 
-    console.log(
-      'referDetailsForRefercancer',
-      JSON.stringify(this.diagnosisdetails, null, 4),
-    );
     if (
       this.casesheetData !== undefined &&
       this.casesheetData.doctorData !== undefined &&

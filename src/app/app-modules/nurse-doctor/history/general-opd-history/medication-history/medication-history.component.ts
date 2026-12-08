@@ -209,7 +209,6 @@ export class MedicationHistoryComponent implements OnInit, DoCheck, OnDestroy {
             medicationHistoryForm?.get('timePeriodUnit')?.disable();
           } else medicationHistoryList.removeAt(i);
           this.medicationHistoryForm.updateValueAndValidity();
-          console.log(this.medicationHistoryForm.dirty);
         }
       });
   }

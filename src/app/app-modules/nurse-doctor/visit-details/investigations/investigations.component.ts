@@ -194,7 +194,6 @@ export class InvestigationsComponent implements OnInit, DoCheck, OnDestroy {
   }
 
   checkTestName(event: any) {
-    console.log('testName', event);
     this.RBStestDone = false;
     const item = event.value;
     let oneSelected = 0;

@@ -204,7 +204,6 @@ export class NurseWorklistComponent implements OnInit, DoCheck, OnDestroy {
                 const diseases = res.data.suspectedNCDDiseases.split(',');
                 if (diseases.length > 0) {
                   diseases.forEach((element: any) => {
-                    console.log(element.toLowerCase);
                     if (element.toLowerCase() === 'diabetes')
                       this.cbacData.push('Diabetes');
                     if (element.toLowerCase() === 'hypertension')
@@ -461,9 +460,7 @@ export class NurseWorklistComponent implements OnInit, DoCheck, OnDestroy {
     }
   }
   filterBeneficiaryList(searchTerm: string) {
-    console.log('searchTerm', searchTerm);
     if (!searchTerm) {
-      console.log('searchTerm', searchTerm);
       this.filteredBeneficiaryList = this.beneficiaryList;
       this.dataSource.data = this.filteredBeneficiaryList;
       this.dataSource.paginator = this.paginator;
@@ -475,7 +472,6 @@ export class NurseWorklistComponent implements OnInit, DoCheck, OnDestroy {
       this.dataSource.data = [];
       this.dataSource.paginator = this.paginator;
       this.beneficiaryList.forEach((item: any) => {
-        console.log('item', JSON.stringify(item, null, 4));
         for (const key in item) {
           if (
             key === 'beneficiaryID' ||

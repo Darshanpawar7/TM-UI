@@ -199,12 +199,7 @@ export class FamilyDiseaseHistoryComponent
   beneficiaryDetailSubscription: any;
   getBenificiaryDetails() {
     this.beneficiaryDetailSubscription =
-      this.beneficiaryDetailsService.beneficiaryDetails$.subscribe(
-        (beneficiaryDetails) => {
-          if (beneficiaryDetails)
-            console.log('beneficiary', beneficiaryDetails);
-        },
-      );
+      this.beneficiaryDetailsService.beneficiaryDetails$.subscribe(() => {});
   }
 
   filterFamilyMember(

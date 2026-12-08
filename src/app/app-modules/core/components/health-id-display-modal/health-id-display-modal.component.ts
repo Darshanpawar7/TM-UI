@@ -97,7 +97,6 @@ export class HealthIdDisplayModalComponent implements OnInit, DoCheck {
   }
 
   ngOnInit() {
-    console.log('this.input', this.input);
     this.searchDetails.data = [];
     this.selectedHealthID = null;
     this.searchPopup = false;
@@ -105,16 +104,13 @@ export class HealthIdDisplayModalComponent implements OnInit, DoCheck {
     this.searchPopup =
       this.input.search !== undefined ? this.input.search : false;
     this.healthIDMapping = this.input.healthIDMapping;
-    console.log('this.healthIDMapping', this.healthIDMapping);
     if (this.input.dataList !== undefined && this.input.search === true) {
       const tempVal: any = this.input.dataList.otherFields;
       this.benDetails = this.input.dataList.otherFields;
       const tempCreatDate: any = this.input.dataList.createdDate;
-      console.log('tempVal', tempVal);
       let tempDataList: any;
       if (typeof tempVal === 'string') {
         tempDataList = JSON.parse(tempVal);
-        console.log('tempDataList', tempDataList);
         // if (tempDataList) {
         //   tempDataList.tempCreatDate = this.datePipe.transform(
         //     tempDataList.tempCreatDate,
@@ -122,7 +118,6 @@ export class HealthIdDisplayModalComponent implements OnInit, DoCheck {
         //   );
         // }
         this.searchDetails.data.push(tempDataList);
-        console.log('this.searchDetails.data%%', this.searchDetails.data);
       }
     }
     // this.searchDetails = this.input.dataList;
@@ -136,7 +131,6 @@ export class HealthIdDisplayModalComponent implements OnInit, DoCheck {
       this.input.dataList.data.BenHealthDetails !== undefined
     ) {
       this.benDetails = this.input.dataList.data.BenHealthDetails;
-      console.log('this.benDetails1', this.benDetails);
     }
     this.healthIdOTPForm = this.createOtpGenerationForm();
     this.createList();
@@ -302,9 +296,7 @@ export class HealthIdDisplayModalComponent implements OnInit, DoCheck {
       },
     });
 
-    dialogRefValue.afterClosed().subscribe((result) => {
-      console.log('result', result);
-    });
+    dialogRefValue.afterClosed().subscribe((result) => {});
   }
 
   printHealthIDCard(data: any) {

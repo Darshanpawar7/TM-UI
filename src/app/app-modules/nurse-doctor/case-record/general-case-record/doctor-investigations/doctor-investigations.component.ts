@@ -154,7 +154,6 @@ export class DoctorInvestigationsComponent
       this.idrsScoreService.systolicBpValue$.subscribe((response) => {
         this.systolicBpValue = response;
         this.changeOfSystolicBp(this.systolicBpValue);
-        console.log('score', this.RBSTestScore);
       });
     this.diastolicSubscription =
       this.idrsScoreService.diastolicBpValue$.subscribe((response) => {
@@ -233,7 +232,6 @@ export class DoctorInvestigationsComponent
           res.data &&
           res.data.investigation
         ) {
-          console.log(res, 'investigations');
           this.patchInvestigationDetails(
             res.data.investigation,
             res.data.diagnosis,
@@ -352,11 +350,7 @@ export class DoctorInvestigationsComponent
   doctorMasterDataSubscription!: Subscription;
   getDoctorMasterData() {
     this.doctorMasterDataSubscription =
-      this.masterdataService.doctorMasterData$.subscribe((masterData) => {
-        if (masterData) {
-          console.log('doctor master', masterData);
-        }
-      });
+      this.masterdataService.doctorMasterData$.subscribe(() => {});
   }
 
   canDisable(test: any) {
@@ -409,7 +403,6 @@ export class DoctorInvestigationsComponent
     }
   }
   checkTestName(event: any) {
-    console.log('testName', event);
     this.VisualAcuityTestDone = false;
     const item = event.value;
     let oneSelected = 0;
@@ -606,8 +599,6 @@ export class DoctorInvestigationsComponent
               this.idrsScoreService.diabetesNotPresentInMMU = 0;
               this.idrsScoreService.diabetesSelected = 0;
               this.diabetesObservable();
-
-              console.log('No data avaiable from MMU investigations');
             }
           } else {
             this.diabetesSelected = 0;
@@ -639,7 +630,6 @@ export class DoctorInvestigationsComponent
     //this.idrsScoreService.clearDiabetesSelected();
     this.diabetesSelectedFlagSubscription =
       this.idrsScoreService.diabetesSelectedFlag$.subscribe((response) => {
-        console.log('investigation', response);
         if (!this.checkForMMUInvestigation) {
           this.diabetesSelected = response;
 

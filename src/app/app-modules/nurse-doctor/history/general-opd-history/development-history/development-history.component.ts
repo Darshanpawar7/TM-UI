@@ -84,7 +84,6 @@ export class DevelopmentHistoryComponent implements OnInit, DoCheck, OnDestroy {
         if (masterData) {
           this.nurseMasterDataSubscription.unsubscribe();
           this.masterData = masterData;
-          console.log('this.masterData ', this.masterData);
           if (String(this.mode) === 'view') {
             const visitID = this.sessionstorage.getItem('visitID');
             const benRegID = this.sessionstorage.getItem('beneficiaryRegID');
@@ -118,10 +117,6 @@ export class DevelopmentHistoryComponent implements OnInit, DoCheck, OnDestroy {
           history.data.DevelopmentHistory
         ) {
           this.developmentHistoryData = history.data.DevelopmentHistory;
-          console.log(
-            'history.data DEVELOPMWENTAL',
-            this.developmentHistoryData,
-          );
           this.developmentHistoryForm.patchValue(this.developmentHistoryData);
         }
       });
@@ -129,7 +124,6 @@ export class DevelopmentHistoryComponent implements OnInit, DoCheck, OnDestroy {
 
   getPreviousDevelopmentalHistory() {
     const benRegID = this.sessionstorage.getItem('beneficiaryRegID');
-    console.log('here checkig', this.visitType);
 
     this.nurseService
       .getPreviousDevelopmentalHistory(benRegID, this.visitType)

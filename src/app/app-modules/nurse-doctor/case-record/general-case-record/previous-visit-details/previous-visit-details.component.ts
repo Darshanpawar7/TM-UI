@@ -158,7 +158,6 @@ export class PreviousVisitDetailsComponent implements OnInit, DoCheck {
     this.doctorService
       .getCaseRecordAndReferDetails(benRegID, visitID, visitCategory)
       .subscribe((data: any) => {
-        console.log(data, 'data here', data.GraphData, 'graphdata');
         if (data && data.data && data.data.GraphData) {
           this.plotGraphs(data.data.GraphData);
         }
@@ -175,7 +174,6 @@ export class PreviousVisitDetailsComponent implements OnInit, DoCheck {
     const systolic: any = [];
     const diastolic: any = [];
 
-    console.log(bpList, 'bpList');
     if (bpList && bpList.length) {
       bpList = bpList.reverse();
       const k = Object.assign([], bpList);
@@ -184,7 +182,6 @@ export class PreviousVisitDetailsComponent implements OnInit, DoCheck {
         // to get a value that is either negative, positive, or zero.
         return +new Date(b.date) - +new Date(a.date);
       });
-      console.log(k, 'dated');
       k.forEach((element: any) => {
         if (element.date && element.avgDysBP && element.avgSysBP) {
           systolic.push(element.avgSysBP);
@@ -200,7 +197,6 @@ export class PreviousVisitDetailsComponent implements OnInit, DoCheck {
   }
 
   plotWeightGraph(weightList: any) {
-    console.log(weightList, 'weightListCall');
     const data: any = [];
     const k = Object.assign([], weightList);
     k.sort(function (a: any, b: any) {
@@ -208,7 +204,6 @@ export class PreviousVisitDetailsComponent implements OnInit, DoCheck {
       // to get a value that is either negative, positive, or zero.
       return +new Date(b.date) - +new Date(a.date);
     });
-    console.log(k, 'dated');
     if (k && k.length) {
       // weightList = weightList.reverse();
       k.forEach((element: any) => {
@@ -222,7 +217,6 @@ export class PreviousVisitDetailsComponent implements OnInit, DoCheck {
   }
 
   plotBloodSugarGraph(bgList: any) {
-    console.log(bgList, 'bgList....');
     const postPrandial: any = [];
     const fasting: any = [];
     const random: any = [];
@@ -232,7 +226,6 @@ export class PreviousVisitDetailsComponent implements OnInit, DoCheck {
       // to get a value that is either negative, positive, or zero.
       return +new Date(b.date) - +new Date(a.date);
     });
-    console.log(k, 'dated');
     if (k && k.length) {
       // k = k.reverse();
       k.forEach((element: any) => {
@@ -325,7 +318,6 @@ export class PreviousVisitDetailsComponent implements OnInit, DoCheck {
         this.callBloodGlucoseGraph(graphObject);
         break;
       default:
-        console.log('type', type);
         break;
     }
   }

@@ -157,10 +157,6 @@ export class CancerCaseSheetComponent implements OnInit, OnDestroy, DoCheck {
       .subscribe((res: any) => {
         if (res && res.statusCode === 200 && res.data) {
           this.caseSheetData = res.data;
-          console.log(
-            'caseSheetData',
-            JSON.stringify(this.caseSheetData, null, 4),
-          );
         }
       });
   }
@@ -170,10 +166,6 @@ export class CancerCaseSheetComponent implements OnInit, OnDestroy, DoCheck {
       .subscribe((res: any) => {
         if (res && res.statusCode === 200 && res.data) {
           this.caseSheetData = res.data;
-          console.log(
-            'caseSheetData',
-            JSON.stringify(this.caseSheetData, null, 4),
-          );
         }
       });
   }

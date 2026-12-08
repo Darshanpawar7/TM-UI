@@ -666,7 +666,6 @@ export class CancerPatientVitalsComponent
   }
 
   checkSystolicGreater1(systolic1: any, diastolic1: any) {
-    console.log(systolic1, diastolic1);
     if (systolic1 && diastolic1) {
       if (parseInt(systolic1) <= parseInt(diastolic1)) {
         this.confirmationService.alert(
@@ -680,7 +679,6 @@ export class CancerPatientVitalsComponent
   }
 
   checkSystolicGreater2(systolic2: any, diastolic2: any) {
-    console.log(systolic2, diastolic2);
     if (systolic2 && diastolic2) {
       if (parseInt(systolic2) <= parseInt(diastolic2)) {
         this.confirmationService.alert(
@@ -693,7 +691,6 @@ export class CancerPatientVitalsComponent
     }
   }
   checkSystolicGreater3(systolic3: any, diastolic3: any) {
-    console.log(systolic3, diastolic3);
     if (systolic3 && diastolic3) {
       if (parseInt(systolic3) <= parseInt(diastolic3)) {
         this.confirmationService.alert(
@@ -706,7 +703,6 @@ export class CancerPatientVitalsComponent
     }
   }
   checkDiastolicLesser1(systolic1: any, diastolic1: any) {
-    console.log(systolic1, diastolic1);
     if (systolic1 && diastolic1) {
       if (parseInt(systolic1) <= parseInt(diastolic1)) {
         this.confirmationService.alert(
@@ -720,7 +716,6 @@ export class CancerPatientVitalsComponent
   }
 
   checkDiastolicLesser2(systolic2: any, diastolic2: any) {
-    console.log(systolic2, diastolic2);
     if (systolic2 && diastolic2) {
       if (parseInt(systolic2) <= parseInt(diastolic2)) {
         this.confirmationService.alert(
@@ -733,7 +728,6 @@ export class CancerPatientVitalsComponent
     }
   }
   checkDiastolicLesser3(systolic3: any, diastolic3: any) {
-    console.log(systolic3, diastolic3);
     if (systolic3 && diastolic3) {
       if (parseInt(systolic3) <= parseInt(diastolic3)) {
         this.confirmationService.alert(
@@ -753,7 +747,6 @@ export class CancerPatientVitalsComponent
       data: { startAPI: this.startWeightTest },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('he;;p', result, result['result']);
       if (result !== null) {
         //result['result']
         this.patientVitalsForm.patchValue({
@@ -772,7 +765,6 @@ export class CancerPatientVitalsComponent
       data: { startAPI: this.startTempTest },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('temperature', result, result['temperature']);
       if (result !== null) {
         this.patientVitalsForm.patchValue({
           temperature: result['temperature'],
@@ -790,7 +782,6 @@ export class CancerPatientVitalsComponent
       data: { startAPI: this.startPulseTest },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('pulse_oxymetery', result, result['pulseRate']);
       if (result !== null) {
         this.patientVitalsForm.patchValue({
           pulseRate: result['pulseRate'],
@@ -807,7 +798,6 @@ export class CancerPatientVitalsComponent
       data: { startAPI: this.startBPTest },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('blood_pressure', result['sys'], result['dia']);
       if (result !== null) {
         this.patientVitalsForm.patchValue({
           systolicBP_1stReading: result['sys'],
@@ -825,7 +815,6 @@ export class CancerPatientVitalsComponent
       data: { startAPI: this.startBPTest },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('blood_pressure', result['sys'], result['dia']);
       if (result !== null) {
         this.patientVitalsForm.patchValue({
           systolicBP_2ndReading: result['sys'],
@@ -843,7 +832,6 @@ export class CancerPatientVitalsComponent
       data: { startAPI: this.startBPTest },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('blood_pressure', result['sys'], result['dia']);
       if (result !== null) {
         this.patientVitalsForm.patchValue({
           systolicBP_3rdReading: result['sys'],
@@ -861,7 +849,6 @@ export class CancerPatientVitalsComponent
       data: { startAPI: this.startHemoglobinTest },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('blood_pressure', result['sys'], result['dia']);
       if (result !== null) {
         this.patientVitalsForm.patchValue({
           hemoglobin: result['result'],
@@ -878,7 +865,6 @@ export class CancerPatientVitalsComponent
       data: { startAPI: this.startBloodGlucose },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('blood_glucose', result['sys'], result['dia']);
       if (result !== null) {
         this.patientVitalsForm.patchValue({
           bloodGlucose_Fasting: result['result'],
@@ -895,7 +881,6 @@ export class CancerPatientVitalsComponent
       data: { startAPI: this.startBloodGlucose },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('blood_glucose', result['sys'], result['dia']);
       if (result !== null) {
         this.patientVitalsForm.patchValue({
           bloodGlucose_Random: result['result'],
@@ -912,7 +897,6 @@ export class CancerPatientVitalsComponent
       data: { startAPI: this.startBloodGlucose },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('blood_glucose', result['sys'], result['dia']);
       if (result !== null) {
         this.patientVitalsForm.patchValue({
           bloodGlucose_2HrPostPrandial: result['result'],

@@ -110,7 +110,6 @@ export class SymptomsComponent
           value.data !== null &&
           value.data.covidDetails !== null
         ) {
-          console.log('coviddata', value.data.covidDetails.symptom);
           this.covidSymptoms = value.data.covidDetails.symptom;
           this.patientCovidForm.patchValue({ symptom: this.covidSymptoms });
         }
@@ -127,7 +126,6 @@ export class SymptomsComponent
           value.data !== null &&
           value.data.covidDetails !== null
         ) {
-          console.log('coviddata', value.data.covidDetails.symptom);
           this.covidSymptoms = value.data.covidDetails.symptom;
           this.patientCovidForm.patchValue({ symptom: this.covidSymptoms });
           this.symptomSelected();
@@ -136,7 +134,6 @@ export class SymptomsComponent
   }
 
   symptomSelected() {
-    console.log('SymptomLength' + this.symptom.length);
     if (this.symptom.length !== 0) {
       if (this.symptom.indexOf('No Symptoms') > -1) {
         this.sessionstorage.setItem('symptom', 'false');
@@ -174,22 +171,13 @@ export class SymptomsComponent
       this.masterdataService.nurseMasterData$.subscribe((masterData) => {
         if (masterData && masterData.covidSymptomsMaster) {
           this.nurseMasterDataSubscription.unsubscribe();
-          console.log('covidSymptomsMaster =' + masterData.covidSymptomsMaster);
 
           this.masterData = masterData;
           this.symptomsarray = this.masterData.covidSymptomsMaster;
           for (let i = 0; i < this.symptomsarray.length; i++) {
-            console.log(this.symptomsarray[i]['symptoms']);
             this.symptomsList.push(this.symptomsarray[i]['symptoms']);
           }
           this.symptomsArray = this.symptomsList;
-          console.log('symptomsArray');
-          console.log(this.symptomsArray);
-          console.log('symptomsarray');
-          console.log(this.symptomsList);
-          console.log(masterData.covidSymptomsMaster);
-          console.log(this.symptomsList[0]);
-          console.log(this.symptomsList[0]['symptoms']);
 
           const specialistFlagString =
             this.sessionstorage.getItem('specialistFlag');

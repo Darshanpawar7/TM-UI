@@ -303,11 +303,9 @@ describe('HttpInterceptorService', () => {
     it('should swallow extend-session failures', fakeAsync(() => {
       authenticate();
       dialogResult({ action: 'continue' });
-      spyOn(console, 'warn');
       http.post.and.returnValue(throwError(() => new Error('fail')));
       run(new HttpRequest('GET', '/api/x'), okHandler());
       tick(TIMEOUT);
-      expect(console.warn).toHaveBeenCalled();
       expect(router.navigate).not.toHaveBeenCalled();
     }));
 

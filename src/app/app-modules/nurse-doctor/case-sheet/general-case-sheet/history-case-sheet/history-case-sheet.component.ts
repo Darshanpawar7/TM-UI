@@ -153,10 +153,6 @@ export class HistoryCaseSheetComponent implements OnInit, OnChanges, DoCheck {
         if (this.caseSheetData.nurseData.history.ImmunizationHistory)
           this.immunizationHistory =
             this.caseSheetData.nurseData.history.ImmunizationHistory;
-        console.log(
-          'generalhistory',
-          JSON.stringify(this.generalhistory, null, 4),
-        );
       }
     }
 
@@ -168,10 +164,6 @@ export class HistoryCaseSheetComponent implements OnInit, OnChanges, DoCheck {
         this.referDetails &&
         this.referDetails.refrredToAdditionalServiceList
       ) {
-        console.log(
-          'institute',
-          this.referDetails.refrredToAdditionalServiceList,
-        );
         for (
           let i = 0;
           i < this.referDetails.refrredToAdditionalServiceList.length;
@@ -189,10 +181,6 @@ export class HistoryCaseSheetComponent implements OnInit, OnChanges, DoCheck {
         }
       }
     }
-    console.log(
-      'referDetailsForRefer',
-      JSON.stringify(this.referDetails, null, 4),
-    );
 
     if (
       this.caseSheetData &&

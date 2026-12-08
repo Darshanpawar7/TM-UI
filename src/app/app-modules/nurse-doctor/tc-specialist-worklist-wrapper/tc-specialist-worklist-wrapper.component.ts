@@ -39,7 +39,6 @@ export class TcSpecialistWorklistWrapperComponent implements OnInit, DoCheck {
   }
   getChangedTab: any;
   public tabChanged(tabChangeEvent: MatTabChangeEvent): void {
-    console.log('changedtab', tabChangeEvent.index);
     if (tabChangeEvent.index === 0) this.getChangedTab = 'current';
     else this.getChangedTab = 'future';
   }

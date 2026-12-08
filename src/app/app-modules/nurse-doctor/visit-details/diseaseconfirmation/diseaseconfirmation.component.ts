@@ -103,8 +103,6 @@ export class DiseaseconfirmationComponent implements OnInit {
   }
 
   checked(event: any, item: any) {
-    console.log(event.checked);
-    console.log(this.diseaseFormsGroup.value);
     if (this.diseaseFormsGroup.value) {
       this.diseasearray =
         this.diseaseFormsGroup.get('diseaseFormsArray')?.value;
@@ -112,7 +110,6 @@ export class DiseaseconfirmationComponent implements OnInit {
       this.diseasearray.forEach((value: any) => {
         if (value.selected !== false) ar.push(value.diseaseName);
       });
-      console.log('diseasearray', ar);
       if (!event.checked) {
         if (item.value.diseaseName === 'Hypertension') {
           this.idrsScoreService.clearHypertensionSelected();
@@ -148,10 +145,6 @@ export class DiseaseconfirmationComponent implements OnInit {
           if (this.questions && this.questions.length > 0) {
             for (let i = 0; i < this.questions.length; i++) {
               if (i !== 0) {
-                console.log(
-                  this.questions.DiseaseQuestionType !==
-                    this.questions[i - 1].DiseaseQuestionType,
-                );
                 if (
                   this.questions[i].DiseaseQuestionType !==
                   this.questions[i - 1].DiseaseQuestionType
@@ -281,7 +274,6 @@ export class DiseaseconfirmationComponent implements OnInit {
                   this.diseaseArray.forEach((value: any) => {
                     if (value.selected) ar.push(value.disease);
                   });
-                  console.log('diseasearray', ar);
                   this.idrsScoreService.setDiseasesSelected(ar);
                 });
             }
@@ -301,10 +293,6 @@ export class DiseaseconfirmationComponent implements OnInit {
           if (this.questions && this.questions.length > 0) {
             for (let i = 0; i < this.questions.length; i++) {
               if (i !== 0) {
-                console.log(
-                  this.questions.DiseaseQuestionType !==
-                    this.questions[i - 1].DiseaseQuestionType,
-                );
                 if (
                   this.questions[i].DiseaseQuestionType !==
                   this.questions[i - 1].DiseaseQuestionType
@@ -427,7 +415,6 @@ export class DiseaseconfirmationComponent implements OnInit {
                 this.diseaseArray.forEach((value: any) => {
                   if (value.selected) ar.push(value.disease);
                 });
-                console.log('diseasearray', ar);
                 this.idrsScoreService.setDiseasesSelected(ar);
               });
           }

@@ -97,11 +97,9 @@ export class TravelHistoryComponent
     readonly sessionstorage: SessionStorageService,
   ) {
     this.masterdataService.listen().subscribe((m: any) => {
-      console.log(m);
       this.onFilterClick(m);
     });
     this.httpServiceService.listen().subscribe((m: any) => {
-      console.log(m);
       this.contactFilterClick(m);
     });
   }
@@ -166,10 +164,8 @@ export class TravelHistoryComponent
           }
           this.recommendationStatus = value.data.covidDetails?.recommendation;
           this.recomArray = this.recommendationStatus?.shift();
-          console.log('RecomA' + this.recomArray);
           const testtravelarr = this.recomArray?.join('\n');
           this.recommendationText = testtravelarr;
-          console.log('Recom' + this.recommendationText);
           if (this.covidHistoryDetails?.travelStatus === true) {
             this.patientCovidForm.patchValue({ travelStatus: 'true' });
           } else {
@@ -272,8 +268,6 @@ export class TravelHistoryComponent
       .getCountryName()
       .subscribe((response: any) => {
         if (response.statusCode === 200 && response.data !== null) {
-          console.log(response.data[123]);
-
           this.countries = response.data;
         }
       });
@@ -283,7 +277,6 @@ export class TravelHistoryComponent
       .getStateName(1)
       .subscribe((response: any) => {
         if (response.statusCode === 200 && response.data !== null) {
-          console.log('stateResponse', response.data);
           this.states = response.data;
         }
       });
@@ -298,19 +291,13 @@ export class TravelHistoryComponent
           this.recommendationTemporarayList[0] =
             this.recommendationMaster.slice();
         }
-        console.log('recommendationMaster' + this.recommendationMaster);
-        console.log(
-          'recommendationTemporarayList' + this.recommendationTemporarayList,
-        );
       });
   }
 
   onFilterClick(symp: any) {
-    console.log('Symptom Travel' + symp);
     this.getrecommendedtext();
   }
   contactFilterClick(cont: any) {
-    console.log('Contact Travel' + cont);
     this.getrecommendedtext();
   }
   travelStatuschange(boolean_flag: any) {
@@ -361,10 +348,6 @@ export class TravelHistoryComponent
     }
     this.answer1 = this.sessionstorage.getItem('symptom');
     this.answer2 = this.sessionstorage.getItem('contact');
-
-    console.log('answer1==', this.answer1);
-    console.log('answer2==', this.answer2);
-    console.log('answer3==', this.question1);
 
     if (
       (this.question1 === 'yes' &&
@@ -492,8 +475,6 @@ export class TravelHistoryComponent
       .getCityName(countryID)
       .subscribe((response: any) => {
         if (response.statusCode === 200 && response.data !== null) {
-          console.log('fromcities', response.data);
-
           this.citiesFromInter = response.data;
         }
       });
@@ -508,8 +489,6 @@ export class TravelHistoryComponent
       .getCityName(countryID)
       .subscribe((response: any) => {
         if (response.statusCode === 200 && response.data !== null) {
-          console.log(response.data);
-
           this.citiesToInter = response.data;
         }
       });
@@ -531,8 +510,6 @@ export class TravelHistoryComponent
       .getDistrictName(stateID)
       .subscribe((response: any) => {
         if (response.statusCode === 200 && response.data !== null) {
-          console.log('districtdata', response.data);
-
           this.districtsFromDom = response.data;
         }
       });
@@ -544,8 +521,6 @@ export class TravelHistoryComponent
       .getDistrictName(stateID)
       .subscribe((response: any) => {
         if (response.statusCode === 200 && response.data !== null) {
-          console.log('districtdata', response.data);
-
           this.districtsToDom = response.data;
         }
       });

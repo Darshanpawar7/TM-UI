@@ -285,7 +285,6 @@ export class QuickConsultComponent
     this.drugPrescriptionForm = <FormGroup>(
       this.patientQuickConsultForm.controls['prescription']
     );
-    console.log(this.drugPrescriptionForm, 'prescription form');
   }
 
   getPrescribedDrugs(): AbstractControl[] | null {
@@ -369,7 +368,6 @@ export class QuickConsultComponent
   }
 
   filterMedicine(medicine: any) {
-    console.log('here');
     if (medicine) {
       this.subFilteredDrugMaster = this.filteredDrugMaster.filter(
         (drug: any) => {
@@ -419,7 +417,6 @@ export class QuickConsultComponent
 
   selectMedicineObject(event: any) {
     const option = event.source.value;
-    console.log('here', event);
     if (event.isUserInput) {
       if (this.checkNotIssued(option.itemID)) {
         this.currentPrescription['id'] = option.id;
@@ -590,7 +587,6 @@ export class QuickConsultComponent
     this.diagnosisSubscription = this.doctorService
       .getCaseRecordAndReferDetails(beneficiaryRegID, visitID, visitCategory)
       .subscribe((res: any) => {
-        console.log('qc data', res);
         if (res && res.statusCode === 200 && res.data) {
           this.patchDiagnosisDetails(res.data);
         }
@@ -612,7 +608,6 @@ export class QuickConsultComponent
         visitCode,
       )
       .subscribe((res: any) => {
-        console.log('qc data', res);
         if (res && res.statusCode === 200 && res.data) {
           this.patchDiagnosisDetails(res.data);
         }
@@ -635,7 +630,6 @@ export class QuickConsultComponent
   }
 
   patchDiagnosisDetails(response: any) {
-    console.log(response);
     if (response) {
       const complaintDetails = response.findings;
       if (complaintDetails && complaintDetails.complaints) {
@@ -722,7 +716,6 @@ export class QuickConsultComponent
   }
 
   patchMMUDiagnosisDetails(response: any) {
-    console.log(response);
     if (response) {
       const complaintDetails = response.findings;
       if (complaintDetails && complaintDetails.complaints) {
@@ -1009,7 +1002,6 @@ export class QuickConsultComponent
   }
 
   patchPrescriptionDetails(prescription: any) {
-    console.log(prescription, 'herrrrrrr');
     const medicine: FormArray = <FormArray>(
       this.drugPrescriptionForm.controls['prescribedDrugs']
     );
@@ -1147,7 +1139,6 @@ export class QuickConsultComponent
     return false;
   }
   checkTestName(event: any) {
-    console.log('testName', event);
     const item = event.value;
     this.nurseService.setRbsSelectedInInvestigation(false);
     item.forEach((element: any) => {

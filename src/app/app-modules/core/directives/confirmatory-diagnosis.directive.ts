@@ -86,7 +86,6 @@ export class ConfirmatoryDiagnosisDirective implements OnInit, DoCheck {
         },
       });
       dialogRef.afterClosed().subscribe((result) => {
-        console.log('result', result);
         if (result) {
           const formArray = this.diagnosisListForm.parent as FormArray;
           const len = formArray.length;

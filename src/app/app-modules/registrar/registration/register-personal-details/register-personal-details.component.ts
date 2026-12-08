@@ -246,7 +246,6 @@ export class RegisterPersonalDetailsComponent
    * Load Editing Data to Form
    */
   pushEditingDatatoForm(element: any) {
-    console.log(element, 'datahere');
     this.dateForCalendar = moment(element.dOB).toDate(); //calendar ngModel
     this.personalDetailsForm.patchValue({
       beneficiaryID: element.beneficiaryID,
@@ -343,7 +342,6 @@ export class RegisterPersonalDetailsComponent
     this.beneficiaryDetailsService
       .getBeneficiaryImage(this.revisitData.beneficiaryRegID)
       .subscribe((data: any) => {
-        console.log(data, 'imagedata');
         if (data && data.benImage) {
           this.personalDetailsForm.patchValue({
             image: data.benImage,
@@ -442,11 +440,6 @@ export class RegisterPersonalDetailsComponent
         });
       }
     });
-    console.log(
-      'this.masterData',
-      genderMaster,
-      this.masterData.maritalStatusMaster,
-    );
 
     if (this.personalDetailsForm.value.gender === 3) {
       this.confirmationService
@@ -484,17 +477,7 @@ export class RegisterPersonalDetailsComponent
     }
   }
 
-  changeLiteracyStatus() {
-    const literacyStatus = this.personalDetailsForm.value.literacyStatus;
-
-    if (literacyStatus !== 'Literate') {
-      console.log(this.personalDetailsForm.controls, 'controls');
-      console.log(
-        this.personalDetailsForm.controls['educationQualification'],
-        'controls',
-      );
-    }
-  }
+  changeLiteracyStatus() {}
 
   /**
    * Phone Number Parent Relations
@@ -520,27 +503,20 @@ export class RegisterPersonalDetailsComponent
             beneficiaryList.length > 0 &&
             beneficiaryList[0].benPhoneMaps.length > 0
           ) {
-            console.log(
-              'ta d ad a d a',
-              JSON.stringify(beneficiaryList, null, 4),
-            );
             this.personalDetailsForm.patchValue({
               parentRegID: beneficiaryList[0].benPhoneMaps[0].parentBenRegID,
               parentRelation: 11,
             });
-            console.log(this.personalDetailsForm.value.parentRegID);
           } else {
             this.personalDetailsForm.patchValue({
               parentRegID: null,
               parentRelation: 1,
             });
-            console.log(this.personalDetailsForm.value.parentRegID);
 
             if (this.patientRevisit) {
               this.personalDetailsForm.patchValue({
                 parentRegID: this.personalDetailsForm.value.beneficiaryRegID,
               });
-              console.log(this.personalDetailsForm.value.parentRegID);
             }
           }
         },
@@ -587,11 +563,6 @@ export class RegisterPersonalDetailsComponent
         );
         this.personalDetailsForm.patchValue({ age: null });
       } else {
-        console.log(
-          moment()
-            .subtract(this.personalDetailsForm.value.ageUnit, valueEntered)
-            .toDate(),
-        );
         this.personalDetailsForm.patchValue({
           dob: moment()
             .subtract(this.personalDetailsForm.value.ageUnit, valueEntered)
@@ -615,7 +586,6 @@ export class RegisterPersonalDetailsComponent
    */
   dobChangeByCalender(dobval: any) {
     const date = new Date(this.dateForCalendar);
-    console.log(this.personalDetailsForm.value.dob);
     if (
       this.dateForCalendar &&
       (dobval || dobval.length === 10) &&
@@ -821,7 +791,6 @@ export class RegisterPersonalDetailsComponent
         this.personalDetailsForm.patchValue({
           occupationOther: occupation.occupationType,
         });
-        console.log('reached form');
       }
     });
 

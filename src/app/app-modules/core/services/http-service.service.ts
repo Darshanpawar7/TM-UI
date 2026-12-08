@@ -31,19 +31,15 @@ export class HttpServiceService {
   }
 
   fetchLanguageSet() {
-    console.log('Here i come');
     return this.http.get(environment.getLanguageList);
   }
   getLanguage(url: string) {
     return this._http.get(url);
   }
   getCurrentLanguage(response: any) {
-    console.log('here at one', response);
     this.language = response;
     localStorage.setItem('appLanguage', JSON.stringify(response));
 
-    console.log('teste', this.language);
     this.appCurrentLanguge.next(response);
-    console.log('here at two', this.appCurrentLanguge.value);
   }
 }

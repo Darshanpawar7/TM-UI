@@ -165,12 +165,6 @@ export class WorkareaComponent
     this.technicianForm.setControl('labForm', this.labForm);
     this.technicianForm.setControl('radiologyForm', this.radiologyForm);
     this.technicianForm.setControl('externalForm', this.externalForm);
-    console.log(
-      'full wala form here',
-      this.technicianForm,
-      'valuessss',
-      JSON.stringify(this.technicianForm.value, null, 4),
-    );
   }
 
   /////////////////////////////// CALLING AND LOADING ALL TESTS CODE BELOW/////////////////////////////
@@ -202,7 +196,6 @@ export class WorkareaComponent
   }
 
   labTechnicianData(): any {
-    console.log('labTechnicianData', this.technicianForm.get('labForm'));
     return (this.technicianForm.get('labForm') as FormArray).controls;
   }
 
@@ -223,7 +216,6 @@ export class WorkareaComponent
       tests.radiologyList
       /* && tests.external */
     ) {
-      console.log(JSON.stringify(tests, null, 4));
       this.loadlabTests(Object.assign(tests.laboratoryList, []));
       this.loadRadiologyTests(Object.assign(tests.radiologyList, []));
       this.loadExternalTests(tests.externalTests);
@@ -407,9 +399,6 @@ export class WorkareaComponent
    * Radiology Tests loading out of response
    */
   loadRadiologyTests(radiologytests: any) {
-    console.log(radiologytests, 'radiotests');
-    console.log('restructuring lab', this.radiologyForm);
-
     if (radiologytests.length) {
       this.radiologyForm = this.fb.array([
         this.utils.createRadiologyProcedureForm(),
@@ -570,7 +559,6 @@ export class WorkareaComponent
     this.stripSelected = true;
     this.getTestRequirements();
     this.mergeForms();
-    console.log(this.technicianForm, 'formere');
   }
 
   //////////////FORM RESET CODE ABOVE////////////////
@@ -599,7 +587,6 @@ export class WorkareaComponent
             'error',
           );
         } else if (this.fileList[0].size / 1000 / 1000 > this.maxFileSize) {
-          console.log('File Size' + this.fileList[0].size / 1000 / 1000);
           this.confirmationService.alert(
             this.current_language_set.fileSizeShouldNotExceed +
               ' ' +
@@ -621,8 +608,6 @@ export class WorkareaComponent
     }
   }
   onLoadFileCallback = (event: any) => {
-    console.log(event, 'myReaderevent');
-
     const fileContent = event.currentTarget.result;
     this.assignFileObject(this.fileIndex, fileContent);
   };
@@ -631,7 +616,6 @@ export class WorkareaComponent
    */
   checkExtension(file: any) {
     let count = 0;
-    console.log('FILE DETAILS', file);
     if (file) {
       const array_after_split = file.name.split('.');
       if (array_after_split.length === 2) {
@@ -682,7 +666,6 @@ export class WorkareaComponent
           this.fileObj[fileIndex].push(kmFileManager);
         }
       } else {
-        console.log('this.fileObj', this.fileObj);
         this.fileObj[fileIndex] = [];
         this.fileObj[fileIndex].push(kmFileManager);
       }
@@ -691,7 +674,6 @@ export class WorkareaComponent
       this.fileObj[fileIndex] = [];
       this.fileObj[fileIndex].push(kmFileManager);
     }
-    console.log(this.fileObj);
     return kmFileManager;
   }
   openToViewFile(procedureID: any) {
@@ -773,7 +755,6 @@ export class WorkareaComponent
     this.labService.saveFile(fileReq).subscribe(
       (res: any) => {
         if (res.statusCode === 200) {
-          console.log('file response', res.data);
           res.data.forEach((savedFileData: any) => {
             if (this.savedFileData !== undefined) {
               if (this.savedFileData[procedureID] !== undefined) {
@@ -787,7 +768,6 @@ export class WorkareaComponent
               this.savedFileData[procedureID] = [];
               this.savedFileData[procedureID].push(savedFileData);
             }
-            console.log(this.savedFileData);
           });
 
           for (const key in this.fileObj) {
@@ -805,7 +785,6 @@ export class WorkareaComponent
             }
           }
 
-          console.log('fileobj after upload', this.fileObj);
           this.technicianForm.markAsDirty();
           const radiologyControls = (this.technicianForm.get('radiologyForm') as FormArray)?.controls;
           if (radiologyControls) {
@@ -953,13 +932,7 @@ export class WorkareaComponent
               techForm['radiologyTestResults'] = this.radiologyTestArrayResults;
             }
 
-            console.log(
-              'technicianForm',
-              JSON.stringify(this.technicianForm.value, null, 4),
-            );
-            console.log(JSON.stringify(techForm, null, 4), 'techForm');
             this.labService.saveLabWork(techForm).subscribe((response: any) => {
-              console.log(response, 'responseddd');
               if (response && response.statusCode === 200) {
                 this.confirmationService.alert(
                   response.data.response,
@@ -976,7 +949,6 @@ export class WorkareaComponent
                 this.sessionstorage.removeItem('specialist_flag');
                 this.technicianForm.reset();
                 this.router.navigate(['/lab/worklist']);
-                console.log('data input done', res);
               } else {
                 this.confirmationService.alert(response.errorMessage, 'error');
               }
@@ -999,7 +971,6 @@ export class WorkareaComponent
     sidenav.toggle();
   }
   canDeactivate(): Observable<boolean> {
-    console.log('deactivate called');
     if (this.technicianForm.dirty)
       return this.confirmationService.confirm(
         `info`,
@@ -1011,7 +982,6 @@ export class WorkareaComponent
   }
 
   viewFileContent(fileIDs: any) {
-    console.log(fileIDs);
     const dialogRef = this.dialog.open(ViewRadiologyUploadedFilesComponent, {
       width: '40%',
       data: {
@@ -1037,13 +1007,10 @@ export class WorkareaComponent
 
   openIOTModal(api: FormGroup, i: number) {
     this.stepExpand = i;
-    console.log(this.stepExpand);
-    console.log(api, 'sfasdfasfgasdfasfa');
     const output: any = [];
     api.value.compListDetails.forEach((element: any) => {
       output.push(element.componentCode);
     });
-    console.log('calibration', api);
     const dialogRef = this.dialog.open(IotcomponentComponent, {
       width: '600px',
       height: '200px',
@@ -1055,7 +1022,6 @@ export class WorkareaComponent
       },
     });
     dialogRef.afterClosed().subscribe((result) => {
-      console.log('he;;p', result, result['result']);
       if (result !== null) {
         //result['result']
         const comarr = api.controls['compListDetails'] as FormArray;
